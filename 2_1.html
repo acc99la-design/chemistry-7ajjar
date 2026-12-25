@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الدرجة الكاملة — رياضيات 2-1 | إشراف أ. مشعل الحربي · إعداد يحيى حجار</title>
+  <meta name="description" content="المرجع التفاعلي الشامل لمادة رياضيات 2-1 (ثاني ثانوي) بإشراف الأستاذ مشعل الحربي وإعداد يحيى حجار: بنك الاختبارات الرسمية مع تصحيح الأخطاء، أهم أسئلة الكتاب، مسائل مقالية محلولة، ومختبر حاسبات تفاعلي." />
+  <meta name="author" content="يحيى حجار (Yahya Hajjar) — إشراف الأستاذ مشعل الحربي" />
+  <meta name="theme-color" content="#3b0d24" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:title" content="دليل الدرجة الكاملة — رياضيات 2-1" />
+  <meta property="og:description" content="بنك الاختبارات الرسمية مصححاً، أهم أسئلة الكتاب، مسائل مقالية محلولة، وحاسبات تفاعلية. إشراف أ. مشعل الحربي · إعداد يحيى حجار." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-950: #2b091a;
+      --brand-900: #3b0d24;
+      --brand-800: #591635;
+      --brand-700: #6d1b3d;
+      --brand-600: #881337;
+      --brand-500: #9f1239;
+      --brand-100: #fce7f3;
+      --gold: #e8c97a;
+      --gold-soft: #f6e7bc;
+      --gold-dark: #9c7224;
+      --paper: #fcf7f0;
+      --card: #ffffff;
+      --ink: #22161c;
+      --muted: #64515a;
+      --line: #e9ddd0;
+    }
+    * { font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box; }
+    .font-amiri { font-family: 'Amiri', Georgia, serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      margin: 0;
+      min-height: 100vh;
+    }
+    .hero-bg {
+      background: radial-gradient(circle at 18% 20%, rgba(232,201,122,0.16), transparent 42%),
+                  radial-gradient(circle at 82% 80%, rgba(159,18,57,0.35), transparent 48%),
+                  linear-gradient(135deg, #2b091a 0%, #3b0d24 45%, #591635 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .star-lattice {
+      position: absolute;
+      inset: 0;
+      opacity: 0.085;
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e8c97a' stroke-width='1.1'%3E%3Cpolygon points='36,4 45,27 68,36 45,45 36,68 27,45 4,36 27,27'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .math-iso {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #6d1b3d, #881337);
+      color: #fff;
+      border-color: rgba(232,201,122,0.45);
+      box-shadow: 0 4px 14px rgba(109,27,61,0.28);
+    }
+    .tab-btn:not(.active):hover {
+      background: #f5ebe0;
+      color: var(--brand-800);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 2px 14px rgba(59,13,36,0.04);
+    }
+    .q-card {
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .q-card:hover {
+      border-color: #d7b7c2;
+      box-shadow: 0 6px 20px rgba(59,13,36,0.07);
+    }
+    .opt-btn {
+      transition: all 0.16s ease;
+      border: 1.5px solid #e6d8cc;
+      background: #fffdfb;
+      text-align: right;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-600);
+      background: #fdf2f6;
+    }
+    .opt-btn.correct {
+      background: #ecfdf5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
+    }
+    .opt-btn.wrong {
+      background: #fef2f2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
+    .opt-btn.reveal-correct {
+      background: #f0fdf4 !important;
+      border-color: #16a34a !important;
+      color: #166534 !important;
+    }
+    .gold-badge {
+      background: linear-gradient(135deg, #f8ecc5, #e8c97a);
+      color: #3b0d24;
+    }
+    .sticky-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252,247,240,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pill-filter {
+      transition: all 0.18s;
+      border: 1px solid #dfd1c4;
+      background: #fff;
+      color: #4a3942;
+    }
+    .pill-filter.active {
+      background: var(--brand-800);
+      border-color: var(--brand-800);
+      color: #fff;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print, .sticky-tabs, #shareRow { display: none !important; }
+      body { background: #fff !important; }
+      .card { box-shadow: none !important; break-inside: avoid; }
+    }
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #2b091a;
+      color: #f6e7bc;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,122,0.45);
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 90;
+      transition: transform 0.28s cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 10px 28px rgba(43,9,26,0.35);
+    }
+    .toast-bar.show { transform: translateX(-50%) translateY(0); }
+    .section-fade { animation: fadeInUp 0.28s ease; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="number"] {
+      direction: ltr;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero-bg text-white">
+    <div class="star-lattice"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
+        <button id="homePortalBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-bold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          <span>بوابة المواد</span>
+        </button>
+        <div id="shareRow" class="flex items-center gap-2">
+          <button id="copyLinkBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>نسخ الرابط</span>
+          </button>
+          <a id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">
+            <span>مشاركة واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Basmala -->
+      <p class="font-amiri text-center text-xl sm:text-2xl tracking-wide mb-3" style="color: var(--gold-soft);">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+
+      <!-- Title -->
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full gold-badge text-xs sm:text-sm font-extrabold mb-3 shadow-sm">
+          <span>★</span>
+          <span>رياضيات 2-1 · ثاني ثانوي · الفصل الأول 1448هـ</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black leading-tight mb-3">
+          دليل الدرجة الكاملة
+          <span style="color: var(--gold);">في الرياضيات</span>
+        </h1>
+        <p class="text-sm sm:text-base text-rose-100/90 leading-relaxed mb-5">
+          مرجع تفاعلي شامل يجمع بين جميع أسئلة الاختبارات الرسمية بعد مراجعتها وتصحيحها رياضياً، وأهم الأسئلة السهلة من كامل الكتاب، والأسئلة المقالية المحلولة خطوة بخطوة، ومختبر حاسبات تفاعلي يغنيك عن التشتت.
+        </p>
+
+        <!-- Credits Ribbon -->
+        <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 px-5 py-3 rounded-2xl bg-black/25 border border-amber-200/25 backdrop-blur-sm text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--gold);"></span>
+            <span class="text-rose-100/90">إشراف الأستاذ الفاضل:</span>
+            <strong class="text-amber-200 font-extrabold">مشعل الحربي</strong>
+          </div>
+          <span class="hidden sm:inline text-amber-200/35">|</span>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+            <span class="text-rose-100/90">إعداد وتصميم الطالب:</span>
+            <strong class="text-white font-extrabold">يحيى حجار</strong>
+          </div>
+        </div>
+        <p class="text-[11px] sm:text-xs text-amber-100/75 mt-2">
+          ثانوية دار الأخيار · جميع حقوق المادة العلمية محفوظة للأستاذ مشعل الحربي · لا تنسوني من صالح دعائكم
+        </p>
+      </div>
+
+      <!-- Hero Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 max-w-4xl mx-auto">
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-black" style="color: var(--gold);" id="statExamsCount">0</div>
+          <div class="text-xs text-rose-100/90 mt-0.5 font-medium">سؤال اختبار رسمي</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-black text-white" id="statBookCount">0</div>
+          <div class="text-xs text-rose-100/90 mt-0.5 font-medium">سؤال منتقى من الكتاب</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-300" id="statEssayCount">0</div>
+          <div class="text-xs text-rose-100/90 mt-0.5 font-medium">سؤال مقالي محلول</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-center backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-black text-amber-300" id="statFixesCount">0</div>
+          <div class="text-xs text-rose-100/90 mt-0.5 font-medium">تصحيح لأخطاء الأوراق</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION TABS -->
+  <nav id="stickyNav" class="sticky-tabs no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-tab="plan">الخطة والتحليل</button>
+          <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-tab="exams">بنك الاختبارات الرسمية</button>
+          <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-tab="book">أهم أسئلة الكتاب</button>
+          <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-tab="essay">المقالي المحلول</button>
+          <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-tab="lab">مختبر الحاسبات</button>
+          <button class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-tab="summary">ملخص القوانين</button>
+        </div>
+        <div class="hidden md:flex items-center gap-2 shrink-0 text-xs font-bold text-[#591635]">
+          <span id="masteryLabel">الإتقان: 0%</span>
+          <div class="w-24 h-2 rounded-full bg-[#e9ddd0] overflow-hidden">
+            <div id="masteryBar" class="h-full rounded-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg,#881337,#e8c97a);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Inline status line for portal / copy notifications -->
+    <div id="inlineNotice" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold"></div>
+
+    <!-- ===================== TAB 1: PLAN & ANALYSIS ===================== -->
+    <section id="tab-plan" class="section-fade space-y-6">
+      <!-- Warning Banner for Student Paper Fixes -->
+      <div class="card p-5 sm:p-6 border-r-4" style="border-right-color: #b91c1c; background: #fff8f6;">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-100 text-red-700 font-black text-lg">!</span>
+            <div>
+              <h2 class="text-lg font-black text-red-900">أهم ميزة في الدليل: تصحيح أخطاء الأوراق المُرسَلة</h2>
+              <p class="text-xs sm:text-sm text-red-800/80">تم فحص جميع الأسئلة وحلّها برمجياً ورياضياً من الصفر — لا تعتمد على الدوائر المرسومة في صور الواتساب!</p>
+            </div>
+          </div>
+          <button type="button" onclick="jumpToFixes()" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs sm:text-sm font-bold transition shrink-0">
+            اعرض الأسئلة المصححة فقط
+          </button>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-white border border-red-100">
+            <strong class="text-red-800">1. مقالي ص1 (2A - 3B):</strong><br>
+            كُتب <span class="math-iso">0</span> في الصف 2 العمود 1، والصواب <span class="math-iso">6 - (-6) = 12</span>.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-red-100">
+            <strong class="text-red-800">2. ص3 (3-2i)(2-4i):</strong><br>
+            اختير خطأ <span class="math-iso">-3-16-2i</span>، والصواب <span class="math-iso">-2 - 16i</span>.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-red-100">
+            <strong class="text-red-800">3. ص3 (x+3)(x²-3x+9):</strong><br>
+            اختير فرق مكعبين، والصواب مجموع: <span class="math-iso">x³ + 27</span>.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-red-100">
+            <strong class="text-red-800">4. ص13 (مصفوفة منفردة):</strong><br>
+            اختير <span class="math-iso">x = 0</span>، والصواب <span class="math-iso">5x+20=0 ⇒ x = -4</span>.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-red-100">
+            <strong class="text-red-800">5. ص13 (المدى ≤ 0):</strong><br>
+            اختير <span class="math-iso">|x|</span>، والصواب <span class="math-iso">-|x|</span>.
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-red-100">
+            <strong class="text-red-800">6. نموذج ف4 (المجال):</strong><br>
+            المجال يُكتب بـ <span class="math-iso">x ≥ -4</span> وليس <span class="math-iso">f(x) ≥ -4</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="card p-5">
+          <h3 class="font-extrabold text-base text-[#3b0d24] mb-1">توزيع الأسئلة حسب الفصول الأربعة</h3>
+          <p class="text-xs text-[#64515a] mb-4">يشمل بنك الاختبارات الرسمية + أهم أسئلة الكتاب السهلة</p>
+          <div class="h-60 relative">
+            <canvas id="chapterBarChart"></canvas>
+          </div>
+        </div>
+        <div class="card p-5">
+          <h3 class="font-extrabold text-base text-[#3b0d24] mb-1">تقدمك في المذاكرة والإتقان</h3>
+          <p class="text-xs text-[#64515a] mb-4">يتحدث تلقائياً مع كل سؤال تحلّه أو تحدده كمُتقن</p>
+          <div class="h-60 relative flex items-center justify-center">
+            <canvas id="progressDonutChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy Guide -->
+      <div class="card p-5 sm:p-6">
+        <h3 class="font-black text-lg text-[#3b0d24] mb-4">ماذا يقصد الأستاذ مشعل الحربي بـ «الأسئلة السهلة من الكتاب»؟</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="p-4 rounded-2xl bg-[#fcf7f0] border border-[#e9ddd0]">
+            <div class="font-black text-[#881337] mb-1.5">الفصل 1: الدوال والمتباينات</div>
+            <p class="text-xs text-[#514048] leading-relaxed">تصنيف الأعداد، النظير الجمعي والضربي، التعويض المباشر في <span class="math-iso">f(x)</span>، أكبر عدد صحيح (خصوصاً السالب)، وتمثيل نقطة اختبار المتباينة ورؤوس البرمجة الخطية.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#fcf7f0] border border-[#e9ddd0]">
+            <div class="font-black text-[#881337] mb-1.5">الفصل 2: المصفوفات</div>
+            <p class="text-xs text-[#514048] leading-relaxed">الرتبة وعنصر <span class="math-iso">bᵢⱼ</span>، شرط الجمع والضرب، محددة <span class="math-iso">2×2</span>، قيمة <span class="math-iso">x</span> للمصفوفة المنفردة، النظير الضربي، وقاعدة كرامر.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#fcf7f0] border border-[#e9ddd0]">
+            <div class="font-black text-[#881337] mb-1.5">الفصل 3: كثيرات الحدود</div>
+            <p class="text-xs text-[#514048] leading-relaxed">جذور السالب <span class="math-iso">i</span>، قوى <span class="math-iso">iⁿ</span>، جمع وضرب وقسمة المركب، المميز ونوع الجذور، درجة كثيرة الحدود ومعاملها الرئيس، القسمة التركيبية ومجموع/فرق المكعبين.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#fcf7f0] border border-[#e9ddd0]">
+            <div class="font-black text-[#881337] mb-1.5">الفصل 4: الجذور والعكسية</div>
+            <p class="text-xs text-[#514048] leading-relaxed">تركيب دالتين <span class="math-iso">f[g(2)]</span>، إيجاد الدالة العكسية، مجال ومدى الجذر التربيعي، التحويل بين الصورة الجذرية والأسية، وتبسيط <span class="math-iso">⁶√(x¹⁸) = |x³|</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Study Checklist -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-black text-lg text-[#3b0d24]">خطة المراجعة السريعة للدرجة الكاملة</h3>
+            <p class="text-xs text-[#64515a]">علّم على كل خطوة بعد إنجازها (تُحفظ تلقائياً في جهازك)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="resetProgressBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">إعادة ضبط التقدم</button>
+            <span id="resetConfirmWrap" class="hidden items-center gap-1.5">
+              <span class="text-xs text-red-700 font-bold">متأكد؟</span>
+              <button id="confirmResetBtn" type="button" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">نعم، احذف</button>
+              <button id="cancelResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-700 text-xs font-bold">إلغاء</button>
+            </span>
+          </div>
+        </div>
+        <div id="checklistContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Du'a Card -->
+      <div class="card p-6 text-center" style="background: linear-gradient(135deg, #3b0d24, #591635); color: #fff;">
+        <p class="font-amiri text-xl sm:text-2xl leading-loose mb-2" style="color: var(--gold-soft);">
+          «اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا»
+        </p>
+        <p class="text-xs sm:text-sm text-rose-100/85">أسأل الله أن يفتح عليكم ويوفقكم لأعلى الدرجات — لا تنسوا الأستاذ مشعل الحربي ويحيى حجار من صالح دعائكم.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: OFFICIAL EXAMS ===================== -->
+    <section id="tab-exams" class="hidden section-fade space-y-5">
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-[#3b0d24]">بنك الاختبارات الرسمية (محلول ومُحقَّق برمجياً)</h2>
+            <p class="text-xs text-[#64515a]">يجمع نماذج الفترة الأولى (أ، ب، ج) والفترة الثانية (ف3) واختبار الفصل الرابع (Forms)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="examSelfTestBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#881337] text-white text-xs font-bold transition">
+              وضع الاختبار (اختر بنفسك)
+            </button>
+            <button id="examShowAllBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[#881337] text-[#881337] hover:bg-[#fdf2f6] text-xs font-bold transition">
+              إظهار الحلول كلها
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="examSearch" type="search" placeholder="ابحث عن سؤال أو مصفوفة أو دالة..."
+            class="flex-1 min-w-[200px] px-4 py-2 rounded-xl border border-[#dfd1c4] text-sm focus:outline-none focus:border-[#881337] bg-[#fffdfb]" />
+        </div>
+        <div id="examFilters" class="flex flex-wrap gap-1.5">
+          <button class="pill-filter active px-3 py-1.5 rounded-full text-xs font-bold" data-exam-filter="all">الكل</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-exam-filter="ف1-أ">الفترة 1 · أ</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-exam-filter="ف1-ب">الفترة 1 · ب</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-exam-filter="ف1-ج">الفترة 1 · ج</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-exam-filter="ف2-ف3">الفترة 2 · ف3</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-exam-filter="نموذج-ف4">اختبار ف4</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold border-red-300 text-red-700" data-exam-filter="fixes">تصحيحات أخطاء الطلاب فقط</button>
+        </div>
+        <div id="examResultCount" class="text-xs font-bold text-[#64515a]"></div>
+      </div>
+      <div id="examsList" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================== TAB 3: TEXTBOOK EASY QUESTIONS ===================== -->
+    <section id="tab-book" class="hidden section-fade space-y-5">
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-[#3b0d24]">أهم أسئلة الكتاب السهلة والمتوقعة (الفصول 1–4)</h2>
+            <p class="text-xs text-[#64515a]">منتقاة بعناية من كامل كتاب رياضيات 2-1 (236 صفحة) بما يطابق أسلوب الأستاذ مشعل الحربي</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="bookSelfTestBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#881337] text-white text-xs font-bold transition">
+              وضع الاختبار (اختر بنفسك)
+            </button>
+            <button id="bookShowAllBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[#881337] text-[#881337] hover:bg-[#fdf2f6] text-xs font-bold transition">
+              إظهار الحلول كلها
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="bookSearch" type="search" placeholder="ابحث داخل أسئلة الكتاب..."
+            class="flex-1 min-w-[200px] px-4 py-2 rounded-xl border border-[#dfd1c4] text-sm focus:outline-none focus:border-[#881337] bg-[#fffdfb]" />
+        </div>
+        <div id="bookFilters" class="flex flex-wrap gap-1.5">
+          <button class="pill-filter active px-3 py-1.5 rounded-full text-xs font-bold" data-book-filter="all">جميع الفصول</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-book-filter="1">الفصل 1</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-book-filter="2">الفصل 2</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-book-filter="3">الفصل 3</button>
+          <button class="pill-filter px-3 py-1.5 rounded-full text-xs font-bold" data-book-filter="4">الفصل 4</button>
+        </div>
+      </div>
+      <div id="bookList" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================== TAB 4: ESSAY SOLUTIONS ===================== -->
+    <section id="tab-essay" class="hidden section-fade space-y-5">
+      <div class="card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-[#3b0d24]">الأسئلة المقالية المحلولة خطوة بخطوة</h2>
+          <p class="text-xs text-[#64515a]">يشمل الأسئلة المقالية الثلاثة الرسمية للفترة الأولى + أقوى قوالب الحل المتكررة</p>
+        </div>
+        <button id="toggleEssayAllBtn" type="button" class="px-4 py-2 rounded-xl bg-[#881337] text-white text-xs font-bold transition">
+          إظهار جميع الحلول
+        </button>
+      </div>
+      <div id="essayList" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================== TAB 5: INTERACTIVE MATH LAB ===================== -->
+    <section id="tab-lab" class="hidden section-fade space-y-5">
+      <div class="card p-5">
+        <h2 class="text-lg sm:text-xl font-black text-[#3b0d24] mb-1">مختبر الحاسبات التفاعلي</h2>
+        <p class="text-xs sm:text-sm text-[#64515a]">تدرّب وجرّب أي أرقام من الكتاب أو الاختبار لترى الخطوات والنتيجة فوراً</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-5">
+        <!-- Calculator 1: 2x2 Determinant & Inverse -->
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-[#591635]">1. محددة ونظير مصفوفة 2×2</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-50 text-[#881337] font-bold">الفصل 2</span>
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <div class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-[#fcf7f0] border-2 border-[#881337]/30">
+              <input id="m_a" type="number" step="any" value="1" class="w-16 p-2 rounded-lg border border-[#d7c6b8] font-bold" />
+              <input id="m_b" type="number" step="any" value="2" class="w-16 p-2 rounded-lg border border-[#d7c6b8] font-bold" />
+              <input id="m_c" type="number" step="any" value="1" class="w-16 p-2 rounded-lg border border-[#d7c6b8] font-bold" />
+              <input id="m_d" type="number" step="any" value="-4" class="w-16 p-2 rounded-lg border border-[#d7c6b8] font-bold" />
+            </div>
+            <button type="button" onclick="calcMatrix()" class="px-4 py-3 rounded-xl bg-[#881337] hover:bg-[#6d1b3d] text-white font-bold text-sm transition">
+              احسب الآن
+            </button>
+          </div>
+          <div id="matrixResult" class="p-3.5 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Calculator 2: Cramer's Rule 2x2 -->
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-[#591635]">2. حلال قاعدة كرامر لنظام 2×2</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-50 text-[#881337] font-bold">مقالي ف1</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center justify-center gap-1.5 math-iso w-full">
+              <input id="c_a1" type="number" step="any" value="-2" class="w-14 p-1.5 rounded-lg border border-[#d7c6b8]" />
+              <span>x +</span>
+              <input id="c_b1" type="number" step="any" value="1" class="w-14 p-1.5 rounded-lg border border-[#d7c6b8]" />
+              <span>y =</span>
+              <input id="c_e1" type="number" step="any" value="9" class="w-14 p-1.5 rounded-lg border border-[#d7c6b8]" />
+            </div>
+            <div class="flex items-center justify-center gap-1.5 math-iso w-full">
+              <input id="c_a2" type="number" step="any" value="1" class="w-14 p-1.5 rounded-lg border border-[#d7c6b8]" />
+              <span>x +</span>
+              <input id="c_b2" type="number" step="any" value="1" class="w-14 p-1.5 rounded-lg border border-[#d7c6b8]" />
+              <span>y =</span>
+              <input id="c_e2" type="number" step="any" value="3" class="w-14 p-1.5 rounded-lg border border-[#d7c6b8]" />
+            </div>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="calcCramer()" class="px-5 py-2 rounded-xl bg-[#881337] hover:bg-[#6d1b3d] text-white font-bold text-sm transition">
+              حل النظام
+            </button>
+          </div>
+          <div id="cramerResult" class="p-3.5 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Calculator 3: Quadratic Formula & Discriminant -->
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-[#591635]">3. القانون العام والمميز (ax² + bx + c = 0)</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-50 text-[#881337] font-bold">الفصل 3</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-sm">
+            <label class="flex items-center gap-1 font-bold">a=<input id="q_a" type="number" step="any" value="-7" class="w-16 p-1.5 rounded-lg border border-[#d7c6b8]" /></label>
+            <label class="flex items-center gap-1 font-bold">b=<input id="q_b" type="number" step="any" value="2" class="w-16 p-1.5 rounded-lg border border-[#d7c6b8]" /></label>
+            <label class="flex items-center gap-1 font-bold">c=<input id="q_c" type="number" step="any" value="-4" class="w-16 p-1.5 rounded-lg border border-[#d7c6b8]" /></label>
+            <button type="button" onclick="calcQuadratic()" class="px-4 py-2 rounded-xl bg-[#881337] hover:bg-[#6d1b3d] text-white font-bold text-sm transition">
+              احسب الجذور
+            </button>
+          </div>
+          <div id="quadResult" class="p-3.5 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Calculator 4: Power of i & Greatest Integer -->
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-[#591635]">4. قوى الوحدة التخيلية iⁿ ودالة ⟦x⟧</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-50 text-[#881337] font-bold">ف1 + ف3</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0]">
+              <div class="flex items-center gap-2 text-sm font-bold">
+                <span>احسب <span class="math-iso">iⁿ</span> عند n =</span>
+                <input id="i_n" type="number" step="1" value="31" class="w-20 p-1.5 rounded-lg border border-[#d7c6b8]" />
+              </div>
+              <button type="button" onclick="calcPowerI()" class="px-3.5 py-1.5 rounded-lg bg-[#881337] text-white text-xs font-bold">احسب</button>
+            </div>
+            <div id="powerIResult" class="text-sm font-bold text-[#3b0d24] px-1"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0]">
+              <div class="flex items-center gap-2 text-sm font-bold">
+                <span>أكبر عدد صحيح ⟦x⟧ عند x =</span>
+                <input id="fl_x" type="number" step="any" value="-8.2" class="w-20 p-1.5 rounded-lg border border-[#d7c6b8]" />
+              </div>
+              <button type="button" onclick="calcFloor()" class="px-3.5 py-1.5 rounded-lg bg-[#881337] text-white text-xs font-bold">احسب</button>
+            </div>
+            <div id="floorResult" class="text-sm font-bold text-[#3b0d24] px-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 6: SUMMARY & CRAM SHEET ===================== -->
+    <section id="tab-summary" class="hidden section-fade space-y-5">
+      <div class="card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-[#3b0d24]">ملخص القوانين والمفاهيم الذهبي (ليلة الاختبار)</h2>
+          <p class="text-xs text-[#64515a]">كل قاعدة وقانون وفخ في فصول رياضيات 2-1 الأربعة في صفحة واحدة جاهزة للطباعة</p>
+        </div>
+        <button type="button" onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-[#3b0d24] hover:bg-[#591635] text-amber-200 text-xs font-bold transition">
+          طباعة / حفظ كـ PDF
+        </button>
+      </div>
+      <div id="summaryContainer" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+
+  <!-- DUA & VERSES BAND (shown under every tab, matching Chemistry & Physics) -->
+  <section id="dua" class="relative overflow-hidden text-white mt-12 no-print" aria-labelledby="duaTitle"
+    style="background: linear-gradient(135deg, #2b091a 0%, #3b0d24 50%, #591635 100%);">
+    <div class="star-lattice"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-7 font-amiri">
+        <p class="text-4xl sm:text-5xl font-bold" style="color: var(--gold); line-height: 1.65">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</p>
+        <p class="mt-6 text-xl sm:text-2xl text-rose-50" style="line-height: 2.1">﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾</p>
+        <p class="text-base mt-1" style="color: var(--gold-soft);">سورة الأحزاب، الآية 56</p>
+        <p class="mt-6 pt-6 border-t border-white/15 text-xl sm:text-2xl text-white" style="line-height: 2">الحمد لله رب العالمين<br>سبحان الله وبحمده، سبحان الله العظيم</p>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl p-6 sm:p-8 shadow-2xl" style="background: var(--paper); color: #22161c; border-top: 4px solid var(--gold);">
+        <h2 id="duaTitle" class="font-amiri text-3xl font-bold leading-relaxed" style="color: var(--brand-900)">لا تنسوني من دعائكم</h2>
+        <p class="mt-2 text-base leading-relaxed">إن أفادكم هذا الدليل، فأسألكم دعوة صادقة بظهر الغيب:</p>
+        <p class="font-amiri mt-4 text-xl" style="line-height: 2">اللهم وفّق يحيى حجار والأستاذ مشعل الحربي ومن قرأ هذا الدليل، واشرح صدورنا، ويسّر أمورنا، واغفر لنا ولوالدينا، وارزقنا خير الدنيا والآخرة.</p>
+        <p class="mt-4 text-sm leading-relaxed text-[#5c4a52]">قال رسول الله <span class="font-amiri text-base leading-none">ﷺ</span>: «دعوة المرء المسلم لأخيه بظهر الغيب مستجابة، عند رأسه ملك موكّل، كلما دعا لأخيه بخير قال الملك الموكّل به: آمين ولك بمثل». رواه مسلم</p>
+        <p class="mt-5 text-lg font-black" style="color: var(--brand-900)">يحيى حجار <span class="mr-2 text-sm font-medium text-[#64515a]" dir="ltr">Yahya Hajjar</span></p>
+        <p class="text-xs font-bold mt-0.5" style="color: var(--gold-dark);">بإشراف الأستاذ مشعل الحربي · ثانوية دار الأخيار</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-10 border-t border-[#e9ddd0] bg-[#f7efe6] py-6 px-4 text-center text-xs text-[#64515a]">
+    <p class="font-bold text-[#3b0d24] mb-1">
+      دليل الدرجة الكاملة — رياضيات 2-1 · بإشراف الأستاذ الفاضل مشعل الحربي
+    </p>
+    <p>
+      إعداد وتصميم الطالب: <strong class="text-[#6d1b3d]">يحيى حجار (Yahya Hajjar)</strong> · ثانوية دار الأخيار · جميع الحقوق محفوظة 1448هـ
+    </p>
+  </footer>
+
+  <div id="toast" class="toast-bar"></div>
+
+  <script>
+    // Embedded Verified Data
+    const OFFICIAL_EXAMS = [{"id": "p1a-1", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "ينتمي العدد 2.8 إلى مجموعة الأعداد:", "options": ["Q, R", "I, R", "Z, Q, R", "N, W, Z, Q, R"], "answer": 0, "exp": "العدد 2.8 كسر عشري منتهٍ، فيمكن كتابته على صورة 28/10 = 14/5، إذن هو عدد نسبي (Q) وحقيقي (R) وليس صحيحاً أو غير نسبي.", "fixNote": ""}, {"id": "p1a-2", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "النظير الضربي للعدد -3/2 هو:", "options": ["-2/3", "2/3", "3/2", "-3/2"], "answer": 0, "exp": "النظير الضربي هو مقلوب العدد بنفس إشارته؛ لأن (-3/2) × (-2/3) = 1. (النظير الجمعي هو الذي يغيّر الإشارة فقط).", "fixNote": ""}, {"id": "p1a-3", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "تبسيط العبارة 2(x - 1) + 5(2x + 3) يساوي:", "options": ["12x + 13", "12x + 17", "12x + 2", "7x + 13"], "answer": 0, "exp": "نوزّع أولاً: (2x - 2) + (10x + 15)، ثم نجمع الحدود المتشابهة: (2x + 10x) + (-2 + 15) = 12x + 13.", "fixNote": ""}, {"id": "p1a-4", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "إذا كانت f(x) = -3x - 5 فإن قيمة f(2) تساوي:", "options": ["-11", "-1", "1", "11"], "answer": 0, "exp": "نعوّض عن x بـ 2 مباشرة: f(2) = -3(2) - 5 = -6 - 5 = -11.", "fixNote": ""}, {"id": "p1a-5", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "أي التمثيلات البيانية الآتية لا يمثل دالة؟", "options": ["الدائرة / القطع الناقص", "المستقيم المائل", "دالة القيمة المطلقة (شكل V)", "الدالة التربيعية (شكل U)"], "answer": 0, "exp": "حسب اختبار الخط الرأسي: إذا قطع خط رأسي التمثيل البياني في أكثر من نقطة فلا يمثل دالة؛ وهذا يتحقق في الدائرة أو القطع الناقص.", "fixNote": ""}, {"id": "p1a-6", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "العلاقة {(-2, 3), (-1, 3), (-1, 5)} تُصنَّف بأنها:", "options": ["ليست دالة", "دالة غير متباينة", "دالة متباينة", "دالة محايدة"], "answer": 0, "exp": "نلاحظ تكرار قيمة المجال x = -1 وارتباطها بقيمتين مختلفتين للمدى (3 و 5)، لذا فهي ليست دالة أصلاً. (أما لو كانت النقطة الثالثة (1, 5) فتكون دالة غير متباينة).", "fixNote": "انتبه عند قراءة الإشارة: وجود (-1, 3) و (-1, 5) يعني تكرار x فيرفض كونها دالة."}, {"id": "p1a-7", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "في الدالة المتعددة التعريف ذات الفجوة المفتوحة عند y = -3 والمغلقة عند y = 2، يكون المدى:", "options": ["جميع الأعداد الحقيقية عدا (-3, 2]", "{y | y ≥ -3}", "{y | y ≤ 2}", "{y | y > 2}"], "answer": 0, "exp": "نقرأ المدى من محور y من الأسفل إلى الأعلى ونستثني الفترة التي لا يوجد فيها أي منحنى.", "fixNote": ""}, {"id": "p1a-8", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "قيمة دالة أكبر عدد صحيح ⟦6.2⟧ تساوي:", "options": ["6", "7", "6.2", "5"], "answer": 0, "exp": "دالة أكبر عدد صحيح (الدالة الدرجية) تعطي أكبر عدد صحيح أقل من أو يساوي العدد؛ وبالنسبة لـ 6.2 النتيجة 6. (تذكر للسالب: ⟦-8.2⟧ = -9).", "fixNote": ""}, {"id": "p1a-9", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "في رسم نظام المتباينات ذي أربع مناطق مرقمة (I, II, III, IV)، منطقة الحل المشترك لمتباينتين تكون:", "options": ["المنطقة III (المظللة باللونين معاً)", "المنطقة I", "المنطقة II", "المنطقة IV"], "answer": 0, "exp": "منطقة حل النظام هي تقاطع منطقتي حل المتباينتين معاً. نتحقق منها باختيار نقطة اختبار داخلها وتعويضها في كلتا المتباينتين.", "fixNote": ""}, {"id": "p1a-10", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "معادلة دالة القيمة المطلقة المتوسعة أفقياً والمارة بالنقطتين (2, 1) و (-2, 1) ورأسها (0, 0) هي:", "options": ["f(x) = |(1/2)x|", "f(x) = |2x|", "f(x) = -|x|", "f(x) = |x| + 2"], "answer": 0, "exp": "نعوّض بالنقطة (2, 1): f(2) = |(1/2)(2)| = |1| = 1 ✓ وهي المطابقة للتمثيل البياني.", "fixNote": ""}, {"id": "p1a-11", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "القيمة الصغرى للدالة f(x, y) = 2x - 4y عند رؤوس منطقة الحل (2, -1)، (0, 4)، (-3, -1) هي:", "options": ["-16", "-2", "8", "16"], "answer": 0, "exp": "نعوّض كل رأس:\n• (2, -1): 2(2) - 4(-1) = 4 + 4 = 8\n• (0, 4): 2(0) - 4(4) = -16 ← القيمة الصغرى\n• (-3, -1): 2(-3) - 4(-1) = -6 + 4 = -2", "fixNote": ""}, {"id": "p1a-12", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "إذا كانت C = [[1, 2], [-2, -4]] فإن رتبة المصفوفة C هي:", "options": ["2 × 2", "3 × 2", "2 × 3", "1 × 4"], "answer": 0, "exp": "الرتبة = (عدد الصفوف) × (عدد الأعمدة). المصفوفة C تحتوي صفين وعمودين، إذن رتبتها 2 × 2.", "fixNote": ""}, {"id": "p1a-13", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "في المصفوفة B = [[3, 0, -2], [4, -1, -5]]، قيمة العنصر b₂₁ هي:", "options": ["4", "0", "-1", "-2"], "answer": 0, "exp": "الرمز b₂₁ يعني الصف الثاني (2) والعمود الأول (1)، والعنصر الموجود هناك هو 4.", "fixNote": ""}, {"id": "p1a-14", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "إذا كانت A من الرتبة 3 × 2 و B من الرتبة 2 × 3، فإن رتبة حاصل الضرب AB هي:", "options": ["3 × 3", "2 × 2", "3 × 2", "غير ممكن"], "answer": 0, "exp": "شرط الضرب متحقق لأن الرقمين الداخليين متساويان (2 = 2)، ورتبة الناتج هي الرقمان الخارجيان: 3 × 3.", "fixNote": ""}, {"id": "p1a-15", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "قيمة محددة المصفوفة C = [[1, 2], [-2, -4]] تساوي:", "options": ["0", "-8", "8", "-4"], "answer": 0, "exp": "det(C) = ad - bc = (1)(-4) - (2)(-2) = -4 - (-4) = -4 + 4 = 0. (إذن C منفردة وليس لها نظير ضربي).", "fixNote": ""}, {"id": "p1a-16", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "إذا كانت A = [[2, 4], [-1, 0], [3, -1]] و B = [[3, 0, -2], [4, -1, -5]] فإن ناتج BA هو:", "options": ["[[0, 14], [-6, 21]]", "[[0, 14], [-1, 21]]", "[[6, 12], [-4, 0]]", "غير ممكن"], "answer": 0, "exp": "B(2×3) × A(3×2) نتيجتها 2×2:\n• صف1 عمود1: (3)(2)+(0)(-1)+(-2)(3) = 6+0-6 = 0\n• صف1 عمود2: (3)(4)+(0)(0)+(-2)(-1) = 12+0+2 = 14\n• صف2 عمود1: (4)(2)+(-1)(-1)+(-5)(3) = 8+1-15 = -6\n• صف2 عمود2: (4)(4)+(-1)(0)+(-5)(-1) = 16+0+5 = 21", "fixNote": "تنبيه طباعي: ظهر في بعض صور النموذج رقم -1 بدلاً من -6 في الصف الثاني العمود الأول؛ الناتج الرياضي المؤكد هو [[0, 14], [-6, 21]]."}, {"id": "p1a-17", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "قيمة المحددة الثلاثية det([[1, 3, -2], [0, -1, 1], [2, 4, 1]]) تساوي:", "options": ["-3", "3", "-7", "5"], "answer": 0, "exp": "بقاعدة الأقطار (تكرار أول عمودين):\nمجموع الأقطار الرئيسية: (1)(-1)(1) + (3)(1)(2) + (-2)(0)(4) = -1 + 6 + 0 = 5\nمجموع الأقطار الفرعية: (-2)(-1)(2) + (1)(1)(4) + (3)(0)(1) = 4 + 4 + 0 = 8\nالناتج = 5 - 8 = -3.", "fixNote": ""}, {"id": "p1a-19", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "إذا كانت A من الرتبة 3 × 2 و B من الرتبة 2 × 3، فإن ناتج الجمع A + B:", "options": ["غير ممكن", "من الرتبة 3 × 3", "من الرتبة 2 × 2", "مصفوفة صفرية"], "answer": 0, "exp": "جمع وطرح المصفوفات يشترط أن تكونا من نفس الرتبة تماماً؛ هنا A (3×2) و B (2×3) مختلفان فالجمع غير ممكن.", "fixNote": ""}, {"id": "p1a-20", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 2, "q": "قيمة x التي تجعل المصفوفة [[x, 10], [2, 5]] ليس لها نظير ضربي (منفردة) هي:", "options": ["4", "-4", "0", "2"], "answer": 0, "exp": "المصفوفة ليس لها نظير ضربي إذا كان محددها = 0:\n5x - (10)(2) = 0 ⇒ 5x - 20 = 0 ⇒ 5x = 20 ⇒ x = 4.", "fixNote": ""}, {"id": "p1a-21", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "أي النقاط الآتية تقع في منطقة حل المتباينة y - 3x < -2؟", "options": ["(1, -2)", "(0, 0)", "(0, 2)", "(-1, 1)"], "answer": 0, "exp": "نعوّض بالنقطة (1, -2): -2 - 3(1) = -5، وبما أن -5 < -2 صحيحة فهي تحقق المتباينة.", "fixNote": ""}, {"id": "p1a-22", "exam": "ف1-أ", "examLabel": "الفترة 1 · نموذج أ", "chapter": 1, "q": "الدالة التي مداها {f(x) | f(x) ≤ 0} هي:", "options": ["f(x) = -|x|", "f(x) = |x|", "f(x) = |x| + 1", "f(x) = 2x"], "answer": 0, "exp": "دالة القيمة المطلقة |x| مداها y ≥ 0 دائماً؛ وبإضافة السالب أمامها (-|x|) تنعكس للأسفل فيصبح مداها {f(x) | f(x) ≤ 0}.", "fixNote": ""}, {"id": "p1b-1", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 1, "q": "ينتمي العدد √28 إلى مجموعة الأعداد:", "options": ["I, R", "Q, R", "Z, Q, R", "W, Z, Q, R"], "answer": 0, "exp": "بما أن 28 ليس مربعاً كاملاً (25 < 28 < 36)، فإن √28 = 2√7 عدد غير نسبي (I) وحقيقي (R).", "fixNote": ""}, {"id": "p1b-2", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 1, "q": "النظير الضربي للعدد 2/3 هو:", "options": ["3/2", "-3/2", "-2/3", "1"], "answer": 0, "exp": "مقلوب 2/3 بنفس الإشارة الموجبة هو 3/2.", "fixNote": ""}, {"id": "p1b-3", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 1, "q": "تبسيط العبارة 2(x - 3) + 5(2x + 1) يساوي:", "options": ["12x - 1", "12x + 1", "12x - 11", "7x - 2"], "answer": 0, "exp": "(2x - 6) + (10x + 5) = 12x - 1.", "fixNote": ""}, {"id": "p1b-4", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 1, "q": "إذا كانت f(x) = -3x - 5 فإن قيمة f(-3) تساوي:", "options": ["4", "-14", "-4", "14"], "answer": 0, "exp": "f(-3) = -3(-3) - 5 = 9 - 5 = 4.", "fixNote": ""}, {"id": "p1b-8", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 1, "q": "قيمة دالة أكبر عدد صحيح ⟦-8.2⟧ تساوي:", "options": ["-9", "-8", "8", "-7"], "answer": 0, "exp": "انتبه! في الأعداد السالبة نختار العدد الصحيح الأصغر (على يسار خط الأعداد). العدد الذي على يسار -8.2 هو -9 وليس -8.", "fixNote": "فخ شهير! تذكر دائماً: ⟦-8.2⟧ = -9."}, {"id": "p1b-11", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 1, "q": "القيمة العظمى للدالة f(x, y) = 3x - 2y عند الرؤوس (2, -1)، (0, 4)، (-3, -1) هي:", "options": ["8", "-8", "-7", "4"], "answer": 0, "exp": "• (2, -1): 3(2) - 2(-1) = 6 + 2 = 8 ← العظمى\n• (0, 4): 0 - 8 = -8\n• (-3, -1): -9 + 2 = -7", "fixNote": ""}, {"id": "p1b-15", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 2, "q": "قيمة محددة المصفوفة C = [[1, 2], [1, -4]] تساوي:", "options": ["-6", "-2", "6", "2"], "answer": 0, "exp": "det(C) = (1)(-4) - (2)(1) = -4 - 2 = -6.", "fixNote": ""}, {"id": "p1b-16", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 2, "q": "لنفس المصفوفة C = [[1, 2], [1, -4]] و B = [[3, 0, -2], [4, -1, -5]]، ناتج CB هو:", "options": ["[[11, -2, -12], [-13, 4, 18]]", "[[11, -2, -12], [13, -4, 18]]", "[[3, 0, 8], [4, -1, 20]]", "غير ممكن"], "answer": 0, "exp": "• الصف 1: [3+8, 0-2, -2-10] = [11, -2, -12]\n• الصف 2: [3-16, 0+4, -2+20] = [-13, 4, 18]", "fixNote": ""}, {"id": "p1b-18", "exam": "ف1-ب", "examLabel": "الفترة 1 · نموذج ب", "chapter": 2, "q": "النظير الضربي C⁻¹ للمصفوفة C = [[1, 2], [1, -4]] هو:", "options": ["[[2/3, 1/3], [1/6, -1/6]]", "[[-2/3, -1/3], [-1/6, 1/6]]", "[[4, 2], [1, -1]]", "ليس لها نظير"], "answer": 0, "exp": "المحددة = -6. نبدّل عناصر القطر الرئيسي ونعكس إشارة الفرعي: [[-4, -2], [-1, 1]] ثم نقسم الكل على -6 فنحصل على [[2/3, 1/3], [1/6, -1/6]].", "fixNote": ""}, {"id": "p1c-1", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 1, "q": "ينتمي العدد -28 إلى مجموعة الأعداد:", "options": ["Z, Q, R", "N, W, Z, Q, R", "Q, R فقط", "I, R"], "answer": 0, "exp": "-28 عدد صحيح سالب، فيكون صحيحاً (Z) ونسبياً (Q) وحقيقياً (R) وليس طبيعياً أو كلياً.", "fixNote": ""}, {"id": "p1c-3", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 1, "q": "تبسيط العبارة 2(x + 3) + 5(2x - 1) يساوي:", "options": ["12x + 1", "12x - 1", "12x + 11", "7x + 2"], "answer": 0, "exp": "(2x + 6) + (10x - 5) = 12x + 1.", "fixNote": ""}, {"id": "p1c-4", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 1, "q": "إذا كانت f(x) = -3x - 5 فإن قيمة f(3) تساوي:", "options": ["-14", "4", "-4", "14"], "answer": 0, "exp": "f(3) = -3(3) - 5 = -9 - 5 = -14.", "fixNote": ""}, {"id": "p1c-11", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 1, "q": "القيمة العظمى للدالة f(x, y) = 4x - 2y عند الرؤوس (2, -1)، (0, 4)، (-3, -1) هي:", "options": ["10", "-8", "-10", "8"], "answer": 0, "exp": "• (2, -1): 4(2) - 2(-1) = 8 + 2 = 10 ← العظمى\n• (0, 4): 0 - 8 = -8\n• (-3, -1): -12 + 2 = -10", "fixNote": ""}, {"id": "p1c-15", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 2, "q": "قيمة محددة المصفوفة C = [[1, 2], [0, -4]] تساوي:", "options": ["-4", "4", "0", "-2"], "answer": 0, "exp": "det(C) = (1)(-4) - (2)(0) = -4.", "fixNote": ""}, {"id": "p1c-18", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 2, "q": "النظير الضربي C⁻¹ للمصفوفة C = [[1, 2], [0, -4]] هو:", "options": ["[[1, 1/2], [0, -1/4]]", "[[-1, -1/2], [0, 1/4]]", "[[4, 2], [0, -1]]", "ليس لها نظير"], "answer": 0, "exp": "المحددة = -4. نأخذ [[-4, -2], [0, 1]] ونقسم على -4 فنحصل على [[1, 1/2], [0, -1/4]].", "fixNote": ""}, {"id": "p1c-20", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 2, "q": "قيمة x التي تجعل المصفوفة [[x, 10], [-2, 5]] ليس لها نظير ضربي هي:", "options": ["-4", "4", "0", "2"], "answer": 0, "exp": "المحددة = 0 ⇒ 5x - (10)(-2) = 0 ⇒ 5x + 20 = 0 ⇒ 5x = -20 ⇒ x = -4.", "fixNote": "تصحيح خطأ في ورقة الطالب (ص13): وضع الطالب دائرة على 0 وهذا خطأ؛ الحل الصحيح هو -4."}, {"id": "p1c-21", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 1, "q": "أي النقاط الآتية تقع في منطقة حل المتباينة y + 3x > -2؟", "options": ["(0, 0)", "(-1, -1)", "(0, -2)", "(-2, 0)"], "answer": 0, "exp": "نعوّض بالنقطة (0, 0): 0 + 3(0) = 0، وبما أن 0 > -2 عبارة صحيحة فهي تقع في منطقة الحل.", "fixNote": ""}, {"id": "p1c-22", "exam": "ف1-ج", "examLabel": "الفترة 1 · نموذج ج", "chapter": 1, "q": "أي الدوال الآتية مداها {f(x) | f(x) ≤ 0}؟", "options": ["f(x) = -|x|", "f(x) = |x|", "f(x) = |x| - 1", "f(x) = x + 1"], "answer": 0, "exp": "لأن قيمة |x| دائماً غير سالبة (≥ 0)، فعند ضربها في سالب تصبح -|x| ≤ 0.", "fixNote": "تصحيح خطأ في ورقة الطالب (ص13): وضع الطالب دائرة على |x| وهذا خطأ؛ الصحيح -|x|."}, {"id": "p2-1", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "قيمة √(-81) تساوي:", "options": ["9i", "-9", "9", "-9i"], "answer": 0, "exp": "√(-81) = √81 · √(-1) = 9i.", "fixNote": ""}, {"id": "p2-2", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج الضرب 3i · 4i يساوي:", "options": ["-12", "12", "12i", "-12i"], "answer": 0, "exp": "3i · 4i = 12i² = 12(-1) = -12.", "fixNote": ""}, {"id": "p2-3", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "قيمة i³¹ تساوي:", "options": ["-i", "i", "-1", "1"], "answer": 0, "exp": "نقسم الأس 31 على 4: 31 = 4(7) + 3، إذن الباقي 3، وبالتالي i³¹ = i³ = -i.", "fixNote": ""}, {"id": "p2-4", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "حلول المعادلة 4x² + 100 = 0 هي:", "options": ["±5i", "±5", "±25i", "±10i"], "answer": 0, "exp": "4x² = -100 ⇒ x² = -25 ⇒ x = ±√(-25) = ±5i.", "fixNote": ""}, {"id": "p2-5", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج جمع العددين المركبين (5 - 7i) + (2 + 4i) يساوي:", "options": ["7 - 3i", "7 + 3i", "3 - 11i", "7 - 11i"], "answer": 0, "exp": "نجمع الحقيقي مع الحقيقي والتخيلي مع التخيلي: (5 + 2) + (-7 + 4)i = 7 - 3i.", "fixNote": ""}, {"id": "p2-6", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج ضرب (3 - 2i)(2 - 4i) يساوي:", "options": ["-2 - 16i", "14 - 16i", "-2 + 16i", "-3 - 16 - 2i"], "answer": 0, "exp": "بالتوزيع: 6 - 12i - 4i + 8i² = 6 - 16i + 8(-1) = (6 - 8) - 16i = -2 - 16i.", "fixNote": "تصحيح خطأ في ورقة الطالب (ص3): اختار إجابة خاطئة (-3-16-2i)؛ والصحيح كما في (ص14) هو -2 - 16i."}, {"id": "p2-7", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "تبسيط العبارة 2i / (3 + 6i) يساوي:", "options": ["(4 + 2i) / 15", "(4 - 2i) / 15", "2i / 9", "(2 + 4i) / 15"], "answer": 0, "exp": "نضرب في المرافق (3 - 6i):\nالبسط: 2i(3 - 6i) = 6i - 12i² = 12 + 6i\nالمقام: 3² + 6² = 9 + 36 = 45\nنبسّط بالقسمة على 3: (12 + 6i)/45 = (4 + 2i)/15.", "fixNote": ""}, {"id": "p2-8", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "حلول المعادلة التربيعية x² - 10x - 11 = 0 هي:", "options": ["11 و -1", "-11 و 1", "10 و -1", "11 و 1"], "answer": 0, "exp": "بالتحليل: (x - 11)(x + 1) = 0 ⇒ x = 11 أو x = -1.", "fixNote": ""}, {"id": "p2-9", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "قيمة المميز للمعادلة x² - 8x = 0 تساوي:", "options": ["64", "-64", "8", "0"], "answer": 0, "exp": "a = 1, b = -8, c = 0 ⇒ Δ = b² - 4ac = (-8)² - 4(1)(0) = 64.", "fixNote": ""}, {"id": "p2-10", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "تبسيط العبارة (15c⁵d³) / (-3c²d⁷) يساوي:", "options": ["-5c³ / d⁴", "-5c³d⁴", "5c³ / d⁴", "-5c⁷ / d¹⁰"], "answer": 0, "exp": "15 ÷ (-3) = -5، وللمتغيرات نطرح الأسس: c^(5-2) = c³، و d^(3-7) = d⁻⁴ = 1/d⁴، إذن الناتج -5c³/d⁴.", "fixNote": ""}, {"id": "p2-11", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "قيمة المميز ونوع الجذور للمعادلة -7x² + 2x - 4 = 0 هما:", "options": ["-108 · جذران مركبان مترافقان", "108 · جذران حقيقيان نسبيان", "-108 · جذر حقيقي مكرر", "116 · جذران حقيقيان غير نسبيين"], "answer": 0, "exp": "Δ = 2² - 4(-7)(-4) = 4 - 112 = -108. وبما أن المميز سالب (< 0) فالمعادلة لها جذران مركبان مترافقان.", "fixNote": ""}, {"id": "p2-12", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج جمع (4x² - 5x + 6) + (2x² + 5x - 1) يساوي:", "options": ["6x² + 5", "6x² - 10x + 5", "6x² + 7", "2x² + 5"], "answer": 0, "exp": "(4x²+2x²) + (-5x+5x) + (6-1) = 6x² + 0 + 5 = 6x² + 5.", "fixNote": ""}, {"id": "p2-13", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج ضرب 3x(2x² - 4x + 6) يساوي:", "options": ["6x³ - 12x² + 18x", "6x³ + 12x² + 18x", "6x² - 12x + 18", "5x³ - 7x² + 9x"], "answer": 0, "exp": "نوزّع 3x على كل حد: 6x³ - 12x² + 18x. (في ص3 كُتبت الإشارة +4x فيكون الناتج 6x³ + 12x² + 18x، أما ص15 فهي -4x).", "fixNote": "انتبه لاختلاف إشارة الحد الأوسط بين النموذجين (ص3 بالموجب، وص15 بالسالب)."}, {"id": "p2-14", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج قسمة (2x³ + 3x² - 4x + 15) ÷ (x + 3) يساوي:", "options": ["2x² - 3x + 5", "2x² + 3x + 5", "2x² - 3x - 5", "2x² + 9x + 23"], "answer": 0, "exp": "بالقسمة التركيبية عند c = -3:\nالمعاملات: 2, 3, -4, 15\nالخطوات: ننزل 2 ← 2(-3)=-6 → 3-6=-3 ← (-3)(-3)=9 → -4+9=5 ← 5(-3)=-15 → 15-15=0.\nالناتج: 2x² - 3x + 5 (والباقي 0).", "fixNote": ""}, {"id": "p2-15", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "أي العبارات الآتية كثيرة حدود من الدرجة الثالثة؟", "options": ["1 + x + x³", "3x² + 5x + 1", "x⁴ - 2x + 1", "x³ + 2/x"], "answer": 0, "exp": "درجة كثيرة الحدود هي أكبر أس للمتغير x؛ في 1 + x + x³ أكبر أس هو 3. (لاحظ أن 2/x ليست كثيرة حدود لوجود متغير في المقام).", "fixNote": ""}, {"id": "p2-16", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "المعامل الرئيس لكثيرة الحدود 3x³ + 6x² - 5x + 1 هو:", "options": ["3", "6", "-5", "1"], "answer": 0, "exp": "المعامل الرئيس هو معامل الحد ذي أكبر أس (الدرجة الثالثة 3x³)، وقيمته 3.", "fixNote": ""}, {"id": "p2-17", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "من التمثيل البياني لكثيرة حدود تقطع محور x خمس مرات، عدد الأصفار الحقيقية يساوي:", "options": ["5", "4", "3", "6"], "answer": 0, "exp": "عدد الأصفار الحقيقية يساوي عدد نقاط تقاطع المنحنى مع محور x، وهو 5.", "fixNote": ""}, {"id": "p2-18", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "إذا كان طرف المنحنى الأيمن يتجه للأسفل عندما x → +∞، فإن سلوك طرف الدالة يساوي:", "options": ["-∞", "+∞", "0", "1"], "answer": 0, "exp": "عندما يتجه المنحنى إلى الأسفل في أقصى اليمين (x → +∞) فإن قيمة f(x) → -∞.", "fixNote": ""}, {"id": "p2-19", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "ناتج تحليل أو ضرب (x + 3)(x² - 3x + 9) يساوي:", "options": ["x³ + 27", "x³ - 27", "x³ + 9", "x³ - 9x + 27"], "answer": 0, "exp": "هذه قاعدة مجموع مكعبين: (a + b)(a² - ab + b²) = a³ + b³ = x³ + 3³ = x³ + 27.", "fixNote": "تصحيح خطأ في ورقة الطالب (ص3): اختار الطالب x³ - 27 وهذا خطأ؛ الصحيح كما في (ص15) هو x³ + 27."}, {"id": "p2-20", "exam": "ف2-ف3", "examLabel": "الفترة 2 · الفصل 3", "chapter": 3, "q": "أي مما يلي يُعد عاملاً من عوامل كثيرة الحدود f(x) = x³ + x² + x - 3؟", "options": ["x - 1", "x + 1", "x - 3", "x + 3"], "answer": 0, "exp": "حسب نظرية العوامل: x - c عامل إذا كان f(c) = 0. نجرب c = 1: f(1) = 1³ + 1² + 1 - 3 = 0 ✓ إذن (x - 1) عامل.", "fixNote": ""}, {"id": "ch4-1", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "إذا كانت f(x) = 2x و g(x) = 5x - 7 فإن قيمة [f ∘ g](2) تساوي:", "options": ["6", "13", "3", "20"], "answer": 0, "exp": "نحسب الداخلية أولاً: g(2) = 5(2) - 7 = 3.\nثم نعوّض الناتج في f: f(3) = 2(3) = 6.", "fixNote": ""}, {"id": "ch4-2", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "حل المعادلة 4(3x + 6)^(1/4) - 12 = 0 هو:", "options": ["x = 25", "x = 27", "x = 7", "x = 9"], "answer": 0, "exp": "4(3x + 6)^(1/4) = 12 ⇒ (3x + 6)^(1/4) = 3.\nنرفع الطرفين للأس 4: 3x + 6 = 81 ⇒ 3x = 75 ⇒ x = 25.", "fixNote": ""}, {"id": "ch4-3", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "الصورة الجذرية للعبارة x^(2/5) هي:", "options": ["⁵√(x²)", "²√(x⁵)", "⁵√(x) × 2", "x⁵/²"], "answer": 0, "exp": "في الأس النسبي a^(m/n): المقام n هو دليل الجذر (5)، والبسط m هو الأس داخل الجذر (2)، فتكتب ⁵√(x²).", "fixNote": ""}, {"id": "ch4-4", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "تبسيط العبارة ⁴√27 / √3 يساوي:", "options": ["⁴√3", "√3", "3", "⁴√9"], "answer": 0, "exp": "نوحّد الدليل: √3 = ⁴√(3²) = ⁴√9. إذن ⁴√27 / ⁴√9 = ⁴√(27/9) = ⁴√3.", "fixNote": ""}, {"id": "ch4-5", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "تبسيط العبارة ⁶√(x¹⁸) يساوي:", "options": ["|x³|", "x³", "x¹²", "x⁶"], "answer": 0, "exp": "نقسم الأس على الدليل: 18 ÷ 6 = 3. وبما أن الدليل (6) زوجي والناتج أسّه (3) فردي، نضع القيمة المطلقة: |x³|.", "fixNote": "قاعدة ذهبية: دليل زوجي + أس فردي في الناتج ⇒ قيمة مطلقة |...|."}, {"id": "ch4-6", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "الدالة العكسية للدالة f(x) = (3x - 5) / 2 هي:", "options": ["f⁻¹(x) = (2x + 5) / 3", "f⁻¹(x) = (2x - 5) / 3", "f⁻¹(x) = (3x + 5) / 2", "f⁻¹(x) = 2 / (3x - 5)"], "answer": 0, "exp": "نبدّل x و y: x = (3y - 5)/2 ⇒ 2x = 3y - 5 ⇒ 3y = 2x + 5 ⇒ y = (2x + 5)/3.", "fixNote": ""}, {"id": "ch4-7", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "مجال الدالة الجذرية f(x) = √(x + 4) هو:", "options": ["x ≥ -4", "x ≤ -4", "x ≥ 4", "جميع الأعداد الحقيقية"], "answer": 0, "exp": "ما تحت الجذر التربيعي يجب أن يكون ≥ 0: x + 4 ≥ 0 ⇒ x ≥ -4.", "fixNote": "ملاحظة: في نموذج Forms كُتبت خطأً f(x) ≥ -4 بالاختيارات؛ الصحيح للمجال هو x ≥ -4 (لأن المجال خاص بـ x)."}, {"id": "ch4-8", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "الصورة الأسية للعبارة ⁶√(x⁵) هي:", "options": ["x^(5/6)", "x^(6/5)", "x^(5-6)", "x^(30)"], "answer": 0, "exp": "الأس الداخلي بسطاً (5) ودليل الجذر مقاماً (6)، فتصبح x^(5/6).", "fixNote": ""}, {"id": "ch4-9", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "قيمة المقدار 256^(3/8) تساوي:", "options": ["8", "16", "4", "64"], "answer": 0, "exp": "256 = 2⁸، إذن (2⁸)^(3/8) = 2^(8 × 3/8) = 2³ = 8.", "fixNote": ""}, {"id": "ch4-10", "exam": "نموذج-ف4", "examLabel": "اختبار الفصل 4 (Forms)", "chapter": 4, "q": "مدى الدالة f(x) = √(x + 4) - 1 هو:", "options": ["f(x) ≥ -1", "f(x) ≥ 1", "f(x) ≥ -4", "f(x) ≤ -1"], "answer": 0, "exp": "لأن √(x + 4) ≥ 0 دائماً، فعند طرح 1 من الطرفين يصبح f(x) ≥ -1.", "fixNote": ""}];
+    const BOOK_QUESTIONS = [{"id": "bk1-1", "chapter": 1, "source": "ف1 · ص55 سؤال 2", "q": "إذا كان 3m + 5 = 23 فإن قيمة 2m - 3 تساوي:", "options": ["9", "6", "12", "15"], "answer": 0, "exp": "3m = 18 ⇒ m = 6. نعوّض: 2(6) - 3 = 12 - 3 = 9."}, {"id": "bk1-2", "chapter": 1, "source": "ف1 · ص55 سؤال 8", "q": "إذا كانت دالة التكلفة C(x) = 6 + 0.75x، فما قيمة C(20)؟", "options": ["21", "15", "27", "18"], "answer": 0, "exp": "C(20) = 6 + 0.75(20) = 6 + 15 = 21."}, {"id": "bk1-3", "chapter": 1, "source": "ف1 · ص58 سؤال 1", "q": "إذا كانت f(x) = 2x + 5 فإن قيمة f(-3) تساوي:", "options": ["-1", "1", "-11", "11"], "answer": 0, "exp": "f(-3) = 2(-3) + 5 = -6 + 5 = -1."}, {"id": "bk1-4", "chapter": 1, "source": "ف1 · درس 1-1", "q": "الخاصية الموضحة في العبارة (a + b) + c = a + (b + c) هي:", "options": ["التجميعية للجمع", "الإبدالية للجمع", "التوزيع", "العنصر المحايد"], "answer": 0, "exp": "تغيير مكان الأقواس دون تغيير ترتيب الأعداد يمثل الخاصية التجميعية."}, {"id": "bk1-5", "chapter": 1, "source": "ف1 · درس 1-3", "q": "قيمة دالة أكبر عدد صحيح ⟦-3.7⟧ تساوي:", "options": ["-4", "-3", "3", "-3.5"], "answer": 0, "exp": "أكبر عدد صحيح أقل من أو يساوي -3.7 هو -4."}, {"id": "bk1-6", "chapter": 1, "source": "ف1 · درس 1-4", "q": "يكون حد المتباينة الخطية متقطعاً (متقصفاً) عندما تحتوي الإشارة على:", "options": ["< أو >", "≤ أو ≥", "=", "≤ فقط"], "answer": 0, "exp": "الإشارة بدون يساوي (< أو >) ترسم بخط متقطع لأن نقاط الحد لا تنتمي لمنطقة الحل."}, {"id": "bk1-7", "chapter": 1, "source": "ف1 · درس 1-6", "q": "في البرمجة الخطية، تقع القيمة العظمى أو الصغرى لدالة الهدف دائماً عند:", "options": ["أحد رؤوس منطقة الحل", "نقطة الأصل فقط", "منتصف الأضلاع", "خارج منطقة الحل"], "answer": 0, "exp": "تُسمى هذه المبرهنة الأساسية في البرمجة الخطية: القيم القصوى تتحقق دائماً عند الرؤوس."}, {"id": "bk2-1", "chapter": 2, "source": "ف2 · ص101 سؤال 10", "q": "قيمة المحددة det([[-4, 6], [2, 8]]) تساوي:", "options": ["-44", "-20", "44", "-32"], "answer": 0, "exp": "(-4)(8) - (6)(2) = -32 - 12 = -44."}, {"id": "bk2-2", "chapter": 2, "source": "ف2 · ص104 سؤال 2", "q": "ناتج ضرب المصفوفتين [3, 1] · [[2], [5]] يساوي:", "options": ["[11]", "[6, 5]", "[8]", "غير ممكن"], "answer": 0, "exp": "(1×2) · (2×1) ⇒ (1×1): (3)(2) + (1)(5) = 6 + 5 = [11]."}, {"id": "bk2-3", "chapter": 2, "source": "ف2 · ص104 سؤال 4", "q": "مساحة المثلث الذي رؤوسه (1, 2) و (10, -5) و (-3, -6) تساوي:", "options": ["50 وحدة مربعة", "100 وحدة مربعة", "25 وحدة مربعة", "61.5 وحدة مربعة"], "answer": 0, "exp": "A = 1/2 |det([[1,2,1],[10,-5,1],[-3,-6,1]])| = 1/2 |-71 - 29| = 1/2 |-100| = 50 وحدة مربعة."}, {"id": "bk2-4", "chapter": 2, "source": "ف2 · درس 2-1", "q": "تسمى المصفوفة التي جميع عناصرها أصفار:", "options": ["المصفوفة الصفرية", "المصفوفة المحايدة", "مصفوفة الوحدة", "مصفوفة عمود"], "answer": 0, "exp": "المصفوفة الصفرية جميع مدخلاتها 0، أما مصفوفة الوحدة فقطرها الرئيسي 1 والباقي 0."}, {"id": "bk2-5", "chapter": 2, "source": "ف2 · درس 2-5", "q": "المصفوفة المربعة A ليس لها نظير ضربي إذا كان:", "options": ["det(A) = 0", "det(A) = 1", "det(A) < 0", "det(A) > 0"], "answer": 0, "exp": "لأننا نقسم على المحددة في قانون النظير (1/det(A))، والقسمة على صفر غير معرفة."}, {"id": "bk2-6", "chapter": 2, "source": "ف2 · درس 2-3", "q": "هل عملية ضرب المصفوفات إبدالية دائماً (AB = BA)؟", "options": ["لا، ليست إبدالية عموماً", "نعم دائماً", "فقط إذا كانت مصفوفة صف", "فقط إذا كانت 2×3"], "answer": 0, "exp": "ضرب المصفوفات تجميعي وتوزيعي، لكنه غير إبدالي عموماً (حتى الرتب قد تختلف)."}, {"id": "bk3-1", "chapter": 3, "source": "ف3 · ص144 سؤال 56", "q": "باقي قسمة (x³ - 7x + 5) على (x + 3) يساوي:", "options": ["-1", "1", "5", "-17"], "answer": 0, "exp": "حسب نظرية الباقي نعوّض x = -3: (-3)³ - 7(-3) + 5 = -27 + 21 + 5 = -1."}, {"id": "bk3-2", "chapter": 3, "source": "ف3 · ص171 سؤال 18", "q": "إذا كانت f(x) = -2x³ + 3x² - 4x + 7 فإن قيمة f(-2) باستخدام التعويض التركيبي هي:", "options": ["43", "27", "-13", "35"], "answer": 0, "exp": "نحسب مباشرة للتحقق: -2(-8) + 3(4) - 4(-2) + 7 = 16 + 12 + 8 + 7 = 43. (انتبه للإشارة السالبة في -4(-2) = +8!)."}, {"id": "bk3-3", "chapter": 3, "source": "ف3 · ص174 سؤال 6", "q": "تبسيط العدد المركب 2 / (1 - 5i) يساوي:", "options": ["(1 + 5i) / 13", "(1 - 5i) / 13", "(2 + 10i) / 24", "(1 + 5i) / 26"], "answer": 0, "exp": "نضرب في المرافق (1 + 5i): البسط 2 + 10i، والمقام 1² + 5² = 26. نختصر بالقسمة على 2 فنحصل على (1 + 5i)/13."}, {"id": "bk3-4", "chapter": 3, "source": "ف3 · ص174 سؤال 7", "q": "قيمة المميز للمعادلة x² - x - 20 = 0 تساوي:", "options": ["81", "-79", "79", "21"], "answer": 0, "exp": "Δ = (-1)² - 4(1)(-20) = 1 + 80 = 81 (مربع كامل ⇒ جذران حقيقيان نسبيان)."}, {"id": "bk3-5", "chapter": 3, "source": "ف3 · درس 3-1", "q": "قيمة i⁴⁴ تساوي:", "options": ["1", "-1", "i", "-i"], "answer": 0, "exp": "لأن 44 يقبل القسمة على 4 بدون باقٍ (44 = 4×11 + 0)، إذن i⁴⁴ = i⁰ = 1."}, {"id": "bk3-6", "chapter": 3, "source": "ف3 · درس 3-8", "q": "حسب النظرية الأساسية في الجبر، عدد الجذور (بما فيها المكررة والمركبة) لمعادلة من الدرجة الخامسة هو:", "options": ["5 جذور", "4 جذور", "3 جذور", "6 جذور"], "answer": 0, "exp": "عدد جذور أي معادلة كثيرة حدود يساوي درجتها تماماً (مع احتساب التكرار)."}, {"id": "bk3-7", "chapter": 3, "source": "ف3 · درس 3-8", "q": "إذا كان 3 + 2i جذراً لكثيرة حدود معاملاتها حقيقية، فيجب أن يكون الجذر الآخر حتماً:", "options": ["3 - 2i", "-3 - 2i", "-3 + 2i", "2 + 3i"], "answer": 0, "exp": "الأصفار المركبة لكثيرات الحدود ذات المعاملات الحقيقية تأتي دائماً على شكل أزواج مترافقة (a + bi و a - bi)."}, {"id": "bk4-1", "chapter": 4, "source": "ف4 · ص184 سؤال 44", "q": "إذا كانت f(x) = 3x² - 4 و g(x) = x² - 30 فإن قيمة f[g(6)] تساوي:", "options": ["104", "86", "108", "36"], "answer": 0, "exp": "g(6) = 36 - 30 = 6. ثم نعوّض في f: f(6) = 3(6)² - 4 = 3(36) - 4 = 108 - 4 = 104."}, {"id": "bk4-2", "chapter": 4, "source": "ف4 · ص220 سؤال 54", "q": "حل المعادلة الجذرية √(x + 5) + 1 = 4 هو:", "options": ["x = 4", "x = 14", "x = 9", "x = 2"], "answer": 0, "exp": "√(x + 5) = 3 ⇒ نربّع الطرفين: x + 5 = 9 ⇒ x = 4. (التحقق: √9 + 1 = 3 + 1 = 4 ✓)."}, {"id": "bk4-3", "chapter": 4, "source": "ف4 · ص228 سؤال 16", "q": "قيمة المقدار 125^(-1/3) تساوي:", "options": ["1/5", "-5", "5", "-1/5"], "answer": 0, "exp": "الأس السالب ينزل المقام: 1 / 125^(1/3) = 1 / ∛125 = 1/5."}, {"id": "bk4-4", "chapter": 4, "source": "ف4 · ص232 سؤال 6", "q": "حل المعادلة الجذرية ∛(5x) = 10 هو:", "options": ["x = 200", "x = 20", "x = 100", "x = 500"], "answer": 0, "exp": "نكعّب الطرفين: 5x = 10³ = 1000 ⇒ x = 1000 ÷ 5 = 200."}, {"id": "bk4-5", "chapter": 4, "source": "ف4 · درس 4-2", "q": "تكون الدالتان f و g متعاكستين (كل منهما عكسية للأخرى) إذا وفقط إذا كان:", "options": ["[f ∘ g](x) = x و [g ∘ f](x) = x", "f(x) + g(x) = 0", "f(x) · g(x) = 1", "f(0) = g(0)"], "answer": 0, "exp": "شرط الدالة العكسية بالتركيب هو أن يرجّع كلا التركيبين المتغير x نفسه."}, {"id": "bk4-6", "chapter": 4, "source": "ف4 · درس 4-4", "q": "تبسيط الجذر التكعيبي ∛(-64y⁶) يساوي:", "options": ["-4y²", "4|y²|", "-4|y²|", "غير حقيقي"], "answer": 0, "exp": "دليل الجذر فردي (3)، لذا نقبل السالب بدون قيمة مطلقة: ∛(-64) = -4 و ∛(y⁶) = y²."}];
+    const ESSAY_ITEMS = [{"id": "es-off-1", "badge": "مقالي رسمي · الفترة الأولى (1)", "chapter": 1, "title": "حل نظام المتباينات الخطية بيانياً", "problem": "مثّل النظام التالي بيانياً ثم حدد منطقة الحل:  x + y ≤ 4   و   y ≥ x + 1", "alert": "", "steps": ["نحوّل المتباينة الأولى لمعادلة حد: x + y = 4. نقطتاها: (0, 4) و (4, 0). نرسم مستقيماً متصلاً لوجود (≤).", "نختبر النقطة (0, 0) في الأولى: 0 + 0 ≤ 4 (صحيحة ✓) ← نظلّل جهة نقطة الأصل (للأسفل).", "نحوّل المتباينة الثانية لمعادلة حد: y = x + 1. نقطتاها: (0, 1) و (-1, 0). نرسم مستقيماً متصلاً لوجود (≥).", "نختبر النقطة (0, 0) في الثانية: 0 ≥ 0 + 1 (خاطئة ✗) ← نظلّل الجهة المقابلة لنقطة الأصل (للأعلى).", "منطقة حل النظام هي المنطقة المشتركة المظللة باللونين معاً، ونقطة تقاطع الحدين هي (1.5, 2.5)."], "final": "منطقة التقاطع بين (أسفل x+y=4) و (أعلى y=x+1) بحدود متصلة."}, {"id": "es-off-2", "badge": "مقالي رسمي · الفترة الأولى (2)", "chapter": 2, "title": "حل نظام معادلات بقاعدة كرامر", "problem": "حل النظام التالي باستخدام قاعدة كرامر:  -2x + y = 9   و   x + y = 3", "alert": "", "steps": ["مصفوفة المعاملات C = [[-2, 1], [1, 1]]. نحسب محددتها: |C| = (-2)(1) - (1)(1) = -2 - 1 = -3.", "نستبدل عمود x بعمود الثوابت لحساب |Dx|: det([[9, 1], [3, 1]]) = (9)(1) - (1)(3) = 9 - 3 = 6.", "نحسب x = |Dx| / |C| = 6 / (-3) = -2.", "نستبدل عمود y بعمود الثوابت لحساب |Dy|: det([[-2, 9], [1, 3]]) = (-2)(3) - (9)(1) = -6 - 9 = -15.", "نحسب y = |Dy| / |C| = -15 / (-3) = 5.", "التحقق بالتعويض: -2(-2) + 5 = 9 ✓  و  (-2) + 5 = 3 ✓."], "final": "مجموعة الحل: (x, y) = (-2, 5)"}, {"id": "es-off-3", "badge": "مقالي رسمي · الفترة الأولى (3)", "chapter": 2, "title": "إيجاد ناتج عبارة مصفوفية 2A - 3B", "problem": "إذا كانت A = [[6, -4], [3, -5]] و B = [[8, -1], [-2, 7]]، فأوجد 2A - 3B.", "alert": "تصحيح خطأ مهم في الورقة المُرسَلة (ص1): كُتب في الصف الثاني العمود الأول 0، والصواب 6 - (-6) = 12!", "steps": ["نضرب المصفوفة A في العدد 2: 2A = [[12, -8], [6, -10]].", "نضرب المصفوفة B في العدد 3: 3B = [[24, -3], [-6, 21]].", "نطرح كل عنصر من نظيره (مع الانتباه الشديد لإشارة السالب × السالب):", "• (1,1): 12 - 24 = -12   |   • (1,2): -8 - (-3) = -8 + 3 = -5", "• (2,1): 6 - (-6) = 6 + 6 = 12   |   • (2,2): -10 - 21 = -31"], "final": "2A - 3B = [[-12, -5], [12, -31]]"}, {"id": "es-ch2-area", "badge": "قالب مقالي متكرر · الفصل 2", "chapter": 2, "title": "إيجاد مساحة المثلث بالمحددات", "problem": "أوجد مساحة المثلث الذي رؤوسه (1, 2) و (10, -5) و (-3, -6).", "alert": "", "steps": ["نكتب القانون: A = ½ |det([[x₁, y₁, 1], [x₂, y₂, 1], [x₃, y₃, 1]])|.", "نعوّض الرؤوس: det([[1, 2, 1], [10, -5, 1], [-3, -6, 1]]).", "بقاعدة الأقطار: الرئيسية = (1)(-5)(1) + (2)(1)(-3) + (1)(10)(-6) = -5 - 6 - 60 = -71.", "الفرعية = (1)(-5)(-3) + (1)(1)(-6) + (2)(10)(1) = 15 - 6 + 20 = 29.", "المحددة = الرئيسية - الفرعية = -71 - 29 = -100.", "نأخذ القيمة المطلقة ثم نضرب في ½: A = ½ × |-100| = 50."], "final": "مساحة المثلث = 50 وحدة مربعة."}, {"id": "es-ch3-syn", "badge": "قالب مقالي متكرر · الفصل 3", "chapter": 3, "title": "القسمة التركيبية ونظرية العوامل", "problem": "اقسم (2x³ + 3x² - 4x + 15) على (x + 3) باستخدام القسمة التركيبية.", "alert": "", "steps": ["نجعل المقسوم عليه = 0: x + 3 = 0 ⇒ نستخدم c = -3 في الصندوق.", "نكتب معاملات المقسوم بالترتيب (مع وضع 0 لأي أس مفقود):  2  |  3  |  -4  |  15.", "ننزل 2. نضرب: 2×(-3) = -6. نجمع: 3+(-6) = -3.", "نضرب: (-3)×(-3) = 9. نجمع: -4+9 = 5.", "نضرب: 5×(-3) = -15. نجمع: 15+(-15) = 0 (الباقي صفر ← إذن x+3 عامل!)."], "final": "الناتج: 2x² - 3x + 5   (الباقي = 0)"}, {"id": "es-ch3-quad", "badge": "قالب مقالي متكرر · الفصل 3", "chapter": 3, "title": "الحل بالقانون العام والمميز", "problem": "أوجد قيمة المميز ثم حل المعادلة: x² - 4x + 13 = 0.", "alert": "", "steps": ["نستخرج المعاملات: a = 1, b = -4, c = 13.", "المميز Δ = b² - 4ac = (-4)² - 4(1)(13) = 16 - 52 = -36 (سالب ⇒ جذران مركبان مترافقان).", "القانون العام: x = (-b ± √Δ) / (2a) = (4 ± √(-36)) / 2 = (4 ± 6i) / 2.", "نبسّط بقسمة كل حد على 2."], "final": "الحلول: x = 2 + 3i  و  x = 2 - 3i"}, {"id": "es-ch4-inv", "badge": "قالب مقالي متكرر · الفصل 4", "chapter": 4, "title": "إيجاد الدالة العكسية والتحقق منها", "problem": "أوجد الدالة العكسية للدالة f(x) = (3x - 5) / 2 ثم تحقق من صحتها.", "alert": "", "steps": ["نكتب y بدلاً من f(x): y = (3x - 5) / 2.", "نبدّل بين x و y: x = (3y - 5) / 2.", "نحلّ المعادلة لإيجاد y: نضرب في 2 ← 2x = 3y - 5 ⇒ نضيف 5 ← 2x + 5 = 3y ⇒ نقسم على 3.", "نكتب f⁻¹(x) = (2x + 5) / 3.", "التحقق: f[f⁻¹(x)] = (3 · (2x+5)/3 - 5)/2 = (2x + 5 - 5)/2 = 2x/2 = x ✓."], "final": "f⁻¹(x) = (2x + 5) / 3"}, {"id": "es-ch4-rad", "badge": "قالب مقالي متكرر · الفصل 4", "chapter": 4, "title": "حل المعادلات الجذرية ذات الأس النسبي", "problem": "حل المعادلة: 4(3x + 6)^(1/4) - 12 = 0 وتحقق من صحة الحل.", "alert": "", "steps": ["نعزل الحد الجذري: 4(3x + 6)^(1/4) = 12 ⇒ نقسم الطرفين على 4 ⇒ (3x + 6)^(1/4) = 3.", "نرفع الطرفين للقوة 4 (للتخلص من الأس 1/4): 3x + 6 = 3⁴ = 81.", "نطرح 6: 3x = 75 ⇒ نقسم على 3: x = 25.", "التحقق (مهم لاكتشاف الحل الدخيل): 4(3(25)+6)^(1/4) - 12 = 4(81)^(1/4) - 12 = 4(3) - 12 = 0 ✓."], "final": "الحل الصحيح: x = 25"}];
+    const SUMMARY_CHAPTERS = [{"chapter": 1, "title": "الفصل 1: الدوال والمتباينات", "color": "#881337", "cards": [["تصنيف الأعداد الحقيقية", "N طبيعية {1,2,3..} · W كلية {0,1,2..} · Z صحيحة {..,-1,0,1..} · Q نسبية (كسور أو عشري منتهٍ/دوري) · I غير نسبية (جذور غير مربعة كاملة مثل √28، π). الكل داخل R."], ["النظير الجمعي والضربي", "الجمعي للعدد a هو -a (المجموع = 0). الضربي للعدد a/b هو b/a بنفس الإشارة (حاصل الضرب = 1)."], ["اختبار الدالة والتباين", "الخط الرأسي يختبر هل العلاقة دالة (نقطة واحدة فقط). الخط الأفقي يختبر هل الدالة متباينة."], ["دالة أكبر عدد صحيح ⟦x⟧", "تعطي أكبر عدد صحيح أقل من أو يساوي x. أمثلة: ⟦6.2⟧ = 6  |  ⟦-8.2⟧ = -9."], ["دالة القيمة المطلقة f(x) = a|x|", "إذا كان a > 0 فالمدى y ≥ 0. إذا كان a < 0 (مثل -|x|) فالمدى y ≤ 0."], ["المتباينات والبرمجة الخطية", "< أو > حد متقطع · ≤ أو ≥ حد متصل. القيم العظمى والصغرى لدالة الهدف تقع دائماً عند رؤوس منطقة الحل."]]}, {"chapter": 2, "title": "الفصل 2: المصفوفات", "color": "#6d1b3d", "cards": [["الرتبة والعنصر", "رتبة المصفوفة = الصفوف × الأعمدة. العنصر bᵢⱼ يقع في الصف i والعمود j."], ["الجمع والطرح والضرب", "الجمع/الطرح يشترط تطابق الرتبة تماماً. الضرب A(m×n)·B(n×p) ممكن إذا تساوى الرقمان الداخليان والناتج m×p. الضرب ليس إبدالياً!"], ["المحددة 2×2", "det([[a,b],[c,d]]) = ad - bc. إذا كانت 0 فالمصفوفة منفردة وليس لها نظير ضربي."], ["المحددة 3×3 ومساحة المثلث", "بقاعدة الأقطار: نكرر أول عمودين، نجمع الأقطار الرئيسية ونطرح مجموع الفرعية. مساحة المثلث = ½ |det|."], ["قاعدة كرامر لنظام 2×2", "x = |Dx| / |C|  ،  y = |Dy| / |C|  حيث نستبدل عمود المتغير المطلوب بعمود الثوابت."], ["النظير الضربي 2×2", "A⁻¹ = (1/det(A)) × [[d, -b], [-c, a]]. نبدّل عناصر القطر الرئيسي ونعكس إشارة الفرعي."]]}, {"chapter": 3, "title": "الفصل 3: كثيرات الحدود ودوالها", "color": "#591635", "cards": [["دورة الوحدة التخيلية i", "i = √(-1) · i² = -1 · i³ = -i · i⁴ = 1. لأي أس iⁿ نقسم n على 4 ونأخذ الباقي فقط!"], ["قسمة الأعداد المركبة", "نضرب البسط والمقام في مرافق المقام (a - bi). المقام يتحول إلى عدد حقيقي: a² + b²."], ["القانون العام والمميز Δ = b² - 4ac", "x = (-b ± √Δ) / (2a). إذا Δ > 0 جذران حقيقيان · Δ = 0 جذر حقيقي مكرر · Δ < 0 جذران مركبان مترافقان."], ["درجة كثيرة الحدود وسلوك الطرفين", "الدرجة = أكبر أس، المعامل الرئيس = معامله. فردية + موجب ⇒ (-∞ ← +∞) · زوجية + موجب ⇒ (+∞ ← +∞)."], ["القسمة التركيبية ونظريتا الباقي والعوامل", "باقي القسمة على (x - c) هو f(c). يكون (x - c) عاملاً إذا وفقط إذا كان f(c) = 0."], ["مجموع وفرق مكعبين", "a³ + b³ = (a + b)(a² - ab + b²)  |  a³ - b³ = (a - b)(a² + ab + b²)."]]}, {"chapter": 4, "title": "الفصل 4: العلاقات والدوال العكسية والجذرية", "color": "#4c1d3d", "cards": [["تركيب الدوال [f ∘ g](x)", "نحسب f(g(x)) من الداخل إلى الخارج: نجد g(x) أولاً ثم نعوّض النتيجة داخل f."], ["الدالة العكسية f⁻¹(x)", "نبدّل x و y ثم نحلّ لـ y. تتحقق إذا كان [f ∘ f⁻¹](x) = x."], ["مجال ومدى الجذر التربيعي", "لمجال √(x + h) نضع ما تحت الجذر ≥ 0. لمدى √(x + h) + k يكون y ≥ k."], ["الجذر النوني والقيمة المطلقة", "قاعدة الفخ: دليل زوجي + أس الناتج فردي ⇒ نضع |...| (مثال: ⁶√(x¹⁸) = |x³|)."], ["الأسس النسبية", "a^(m/n) = ⁿ√(aᵐ). والأس السالب يقلب الكسر للمقام: a⁻ᵏ = 1/aᵏ."], ["حل المعادلات الجذرية", "نعزل الجذر أولاً، ثم نرفع الطرفين لقوة مساوية لدليل الجذر، ولا ننسى التحقق لتجنّب الحل الدخيل!"]]}];
+
+    const STORAGE_KEY = 'math21_guide_state_v2';
+    const CHECKLIST_ITEMS = [
+      { id: 'ck1', text: 'مراجعة جدول تصحيحات أخطاء أوراق الطلاب الستة' },
+      { id: 'ck2', text: 'إتقان بنك الفترة الأولى (النماذج أ، ب، ج)' },
+      { id: 'ck3', text: 'إتقان بنك الفترة الثانية (الفصل الثالث: المركب وكثيرات الحدود)' },
+      { id: 'ck4', text: 'إتقان اختبار الفصل الرابع (Forms: التركيب، العكسية، الجذور)' },
+      { id: 'ck5', text: 'حل الأسئلة المقالية الثلاثة الرسمية باليد والتأكد من الإشارات' },
+      { id: 'ck6', text: 'مراجعة أهم أسئلة الكتاب السهلة في جميع الفصول الأربعة' },
+      { id: 'ck7', text: 'قراءة ملخص القوانين الذهبي قبل دخول قاعة الاختبار' },
+    ];
+
+    let state = {
+      mastered: {},
+      answers: {},
+      checklist: {},
+      examFilter: 'all',
+      examSelfTest: true,
+      bookFilter: 'all',
+      bookSelfTest: true,
+      essayHideSolutions: true,
+      revealedEssays: {},
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = Object.assign(state, parsed);
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateMasteryUI();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Bulletproof Arabic/Math BiDi isolator:
+    // Wraps every maximal contiguous non-Arabic mathematical run (equations,
+    // ordered pairs, matrices, inequalities, sets, fractions, roots, powers)
+    // as ONE single <span class="math-iso"> (direction: ltr; unicode-bidi: isolate).
+    // That prevents ANY splitting or flipping of x, y, minus signs, or brackets!
+    function formatMath(raw) {
+      return String(raw).split('\n').map(formatMathLine).join('\n');
+    }
+
+    function formatMathLine(raw) {
+      const s = String(raw);
+      // Split by Arabic words/letters and Arabic punctuation (، ؛ ؟) while keeping delimiters
+      const parts = s.split(/([؀-ۿ،؛؟]+(?:\s+[؀-ۿ،؛؟]+)*)/);
+      const mathTokenTest = /[A-Za-z0-9=≠<>≤≥+−×·÷√∛⁴⁵⁶⟧⟦±∞²³⁴⁵⁶⁷⁸⁹⁰ⁿ₀-₉]/;
+      return parts.map(part => {
+        if (!part) return '';
+        // If this segment contains Arabic letters/punctuation, leave it RTL
+        if (/[؀-ۿ،؛؟]/.test(part)) {
+          return escapeHtml(part);
+        }
+        // Only isolate if it actually contains math/alphanumeric content
+        if (!mathTokenTest.test(part)) {
+          return escapeHtml(part);
+        }
+        // Preserve leading/trailing whitespace & sentence punctuation outside the LTR box
+        const m = part.match(/^([\s.:؛،•|«»]*?)([\s\S]*?)([\s.:؛،«»←→⇒]*)$/);
+        if (!m) return escapeHtml(part);
+        const lead = m[1], core = m[2], trail = m[3];
+        if (!core || !mathTokenTest.test(core)) return escapeHtml(part);
+        // Strip single unpaired surrounding parens left over from Arabic parentheticals like "(مثال: 6)"
+        let c = core, l = lead, t = trail;
+        if (c.startsWith('(') && !c.includes(')')) { l += '('; c = c.slice(1); }
+        if (c.endsWith(')') && !c.includes('(')) { t = ')' + t; c = c.slice(0, -1); }
+        if (!c || /^[0-9]+$/.test(c.trim())) {
+          return escapeHtml(l + c + t);
+        }
+        return escapeHtml(l) + '<span class="math-iso">' + escapeHtml(c) + '</span>' + escapeHtml(t);
+      }).join('');
+    }
+
+    // Crisp inline SVG graphs for questions that reference a figure
+    const QUESTION_SVGS = {
+      'p1a-5': `
+        <div class="my-3 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0]" dir="ltr">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold text-[#591635]">
+            <div class="bg-white rounded-lg p-2 border border-[#eadfd4]">
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <line x1="10" y1="40" x2="90" y2="40" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="50" y1="8" x2="50" y2="72" stroke="#cbd5e1" stroke-width="1"/>
+                <ellipse cx="50" cy="40" rx="26" ry="18" fill="none" stroke="#881337" stroke-width="2.5"/>
+                <line x1="60" y1="8" x2="60" y2="72" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <circle cx="60" cy="23.5" r="2.8" fill="#dc2626"/><circle cx="60" cy="56.5" r="2.8" fill="#dc2626"/>
+              </svg>
+              <div>أ) قطع ناقص / دائرة</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-[#eadfd4]">
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <line x1="10" y1="40" x2="90" y2="40" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="50" y1="8" x2="50" y2="72" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="18" y1="64" x2="82" y2="16" stroke="#6d1b3d" stroke-width="2.5"/>
+              </svg>
+              <div>ب) مستقيم مائل</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-[#eadfd4]">
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <line x1="10" y1="55" x2="90" y2="55" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="50" y1="8" x2="50" y2="72" stroke="#cbd5e1" stroke-width="1"/>
+                <polyline points="18,22 50,55 82,22" fill="none" stroke="#6d1b3d" stroke-width="2.5"/>
+              </svg>
+              <div>ج) قيمة مطلقة (V)</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-[#eadfd4]">
+              <svg viewBox="0 0 100 80" class="w-full h-16">
+                <line x1="10" y1="55" x2="90" y2="55" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="50" y1="8" x2="50" y2="72" stroke="#cbd5e1" stroke-width="1"/>
+                <path d="M 22 18 Q 50 78 78 18" fill="none" stroke="#6d1b3d" stroke-width="2.5"/>
+              </svg>
+              <div>د) تربيعية (U)</div>
+            </div>
+          </div>
+        </div>`,
+      'p1a-7': `
+        <div class="my-3 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] flex justify-center" dir="ltr">
+          <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto bg-white rounded-lg border border-[#eadfd4]">
+            <g stroke="#f1e8df" stroke-width="1">
+              <line x1="40" y1="10" x2="40" y2="150"/><line x1="80" y1="10" x2="80" y2="150"/><line x1="160" y1="10" x2="160" y2="150"/><line x1="200" y1="10" x2="200" y2="150"/>
+              <line x1="10" y1="20" x2="230" y2="20"/><line x1="10" y1="50" x2="230" y2="50"/><line x1="10" y1="110" x2="230" y2="110"/><line x1="10" y1="140" x2="230" y2="140"/>
+            </g>
+            <line x1="10" y1="80" x2="230" y2="80" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="120" y1="10" x2="120" y2="150" stroke="#64748b" stroke-width="1.3"/>
+            <text x="220" y="75" font-size="10" fill="#475569">x</text>
+            <text x="125" y="18" font-size="10" fill="#475569">y</text>
+            <!-- Lower ray ending at open circle (0, -3) -->
+            <line x1="30" y1="145" x2="120" y2="116" stroke="#881337" stroke-width="2.6"/>
+            <circle cx="120" cy="116" r="4.5" fill="#fff" stroke="#881337" stroke-width="2.2"/>
+            <text x="129" y="120" font-size="10" font-weight="bold" fill="#881337">y = -3 (مفتوحة)</text>
+            <!-- Upper ray starting at closed circle (0, 2) -->
+            <line x1="120" y1="50" x2="210" y2="22" stroke="#881337" stroke-width="2.6"/>
+            <circle cx="120" cy="50" r="4.5" fill="#881337"/>
+            <text x="58" y="45" font-size="10" font-weight="bold" fill="#881337">y = 2 (مغلقة)</text>
+          </svg>
+        </div>`,
+      'p1a-9': `
+        <div class="my-3 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] flex justify-center" dir="ltr">
+          <svg viewBox="0 0 240 160" class="w-full max-w-[260px] h-auto bg-white rounded-lg border border-[#eadfd4]">
+            <polygon points="120,76 225,24 225,135" fill="#881337" fill-opacity="0.22"/>
+            <polygon points="120,76 15,24 225,24" fill="#e8c97a" fill-opacity="0.16"/>
+            <polygon points="120,76 15,135 225,135" fill="#64748b" fill-opacity="0.08"/>
+            <line x1="10" y1="80" x2="230" y2="80" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="120" y1="10" x2="120" y2="150" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="15" y1="24" x2="225" y2="135" stroke="#591635" stroke-width="2"/>
+            <line x1="15" y1="135" x2="225" y2="24" stroke="#881337" stroke-width="2"/>
+            <text x="115" y="45" font-size="13" font-weight="bold" fill="#591635">I</text>
+            <text x="45" y="84" font-size="13" font-weight="bold" fill="#591635">II</text>
+            <text x="182" y="84" font-size="14" font-weight="bold" fill="#881337">III</text>
+            <text x="113" y="122" font-size="13" font-weight="bold" fill="#591635">IV</text>
+          </svg>
+        </div>`,
+      'p1a-10': `
+        <div class="my-3 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] flex justify-center" dir="ltr">
+          <svg viewBox="0 0 240 150" class="w-full max-w-[260px] h-auto bg-white rounded-lg border border-[#eadfd4]">
+            <g stroke="#f1e8df" stroke-width="1">
+              <line x1="40" y1="10" x2="40" y2="140"/><line x1="80" y1="10" x2="80" y2="140"/><line x1="160" y1="10" x2="160" y2="140"/><line x1="200" y1="10" x2="200" y2="140"/>
+              <line x1="10" y1="30" x2="230" y2="30"/><line x1="10" y1="70" x2="230" y2="70"/><line x1="10" y1="110" x2="230" y2="110"/>
+            </g>
+            <line x1="10" y1="110" x2="230" y2="110" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="120" y1="10" x2="120" y2="140" stroke="#64748b" stroke-width="1.3"/>
+            <polyline points="40,70 120,110 200,70" fill="none" stroke="#881337" stroke-width="2.8"/>
+            <circle cx="120" cy="110" r="3.5" fill="#881337"/>
+            <circle cx="200" cy="70" r="4" fill="#d97706"/>
+            <circle cx="40" cy="70" r="4" fill="#d97706"/>
+            <text x="176" y="61" font-size="10" font-weight="bold" fill="#881337">(2, 1)</text>
+            <text x="20" y="61" font-size="10" font-weight="bold" fill="#881337">(-2, 1)</text>
+            <text x="125" y="124" font-size="10" fill="#475569">(0, 0)</text>
+          </svg>
+        </div>`,
+      'p2-17': `
+        <div class="my-3 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] flex justify-center" dir="ltr">
+          <svg viewBox="0 0 260 130" class="w-full max-w-[280px] h-auto bg-white rounded-lg border border-[#eadfd4]">
+            <line x1="10" y1="65" x2="250" y2="65" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="130" y1="8" x2="130" y2="122" stroke="#64748b" stroke-width="1.3"/>
+            <path d="M 20 118 C 35 12, 55 12, 70 65 C 85 118, 105 118, 120 65 C 135 12, 155 12, 170 65 C 185 118, 205 118, 225 18" fill="none" stroke="#881337" stroke-width="2.5"/>
+            <circle cx="32" cy="65" r="3.6" fill="#d97706"/>
+            <circle cx="70" cy="65" r="3.6" fill="#d97706"/>
+            <circle cx="120" cy="65" r="3.6" fill="#d97706"/>
+            <circle cx="170" cy="65" r="3.6" fill="#d97706"/>
+            <circle cx="212" cy="65" r="3.6" fill="#d97706"/>
+            <text x="242" y="59" font-size="10" fill="#475569">x</text>
+          </svg>
+        </div>`,
+      'p2-18': `
+        <div class="my-3 p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] flex justify-center" dir="ltr">
+          <svg viewBox="0 0 240 135" class="w-full max-w-[250px] h-auto bg-white rounded-lg border border-[#eadfd4]">
+            <line x1="10" y1="65" x2="230" y2="65" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="115" y1="8" x2="115" y2="126" stroke="#64748b" stroke-width="1.3"/>
+            <path d="M 30 15 Q 75 115 115 58 Q 160 12 205 120" fill="none" stroke="#881337" stroke-width="2.6"/>
+            <polygon points="205,124 200,114 210,114" fill="#881337"/>
+            <text x="155" y="114" font-size="10" font-weight="bold" fill="#881337">x → +∞</text>
+            <text x="195" y="102" font-size="10" font-weight="bold" fill="#881337">↓</text>
+          </svg>
+        </div>`
+    };
+
+    const ESSAY_SVGS = {
+      'es-off-1': `
+        <div class="my-3 p-3 rounded-xl bg-white border border-[#e9ddd0] flex justify-center" dir="ltr">
+          <svg viewBox="0 0 260 190" class="w-full max-w-[290px] h-auto">
+            <!-- Coordinate scale: origin (100,130), 22px per unit -->
+            <g stroke="#f1e8df" stroke-width="1">
+              <line x1="34" y1="10" x2="34" y2="180"/><line x1="56" y1="10" x2="56" y2="180"/><line x1="78" y1="10" x2="78" y2="180"/>
+              <line x1="122" y1="10" x2="122" y2="180"/><line x1="144" y1="10" x2="144" y2="180"/><line x1="166" y1="10" x2="166" y2="180"/><line x1="188" y1="10" x2="188" y2="180"/>
+              <line x1="10" y1="42" x2="230" y2="42"/><line x1="10" y1="64" x2="230" y2="64"/><line x1="10" y1="86" x2="230" y2="86"/><line x1="10" y1="108" x2="230" y2="108"/><line x1="10" y1="152" x2="230" y2="152"/>
+            </g>
+            <!-- Shaded solution overlap region: below x+y=4 and above y=x+1 -->
+            <polygon points="10,174 133,75 10,18" fill="#881337" fill-opacity="0.22"/>
+            <line x1="10" y1="130" x2="230" y2="130" stroke="#64748b" stroke-width="1.3"/>
+            <line x1="100" y1="10" x2="100" y2="180" stroke="#64748b" stroke-width="1.3"/>
+            <!-- Solid line x + y = 4: (0,4)->(100,42), (4,0)->(188,130), (-1,5)->(78,20) -->
+            <line x1="78" y1="20" x2="210" y2="152" stroke="#881337" stroke-width="2.4"/>
+            <!-- Solid line y = x + 1: (0,1)->(100,108), (-1,0)->(78,130), (3,4)->(166,42) -->
+            <line x1="34" y1="174" x2="188" y2="20" stroke="#0f766e" stroke-width="2.4"/>
+            <!-- Intersection (1.5, 2.5) -> (133, 75) -->
+            <circle cx="133" cy="75" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+            <text x="140" y="72" font-size="10" font-weight="bold" fill="#92400e">(1.5, 2.5)</text>
+            <text x="166" y="124" font-size="9" font-weight="bold" fill="#881337">x+y=4</text>
+            <text x="150" y="34" font-size="9" font-weight="bold" fill="#0f766e">y=x+1</text>
+            <text x="26" y="96" font-size="10" font-weight="bold" fill="#3b0d24">منطقة الحل</text>
+          </svg>
+        </div>`
+    };
+
+    // Wrap math expressions containing ASCII operators/digits cleanly while preserving Arabic
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function showNotice(msg) {
+      const n = document.getElementById('inlineNotice');
+      n.textContent = msg;
+      n.classList.remove('hidden');
+      setTimeout(() => n.classList.add('hidden'), 5000);
+    }
+
+    // Portal button (Canvas-safe: never uses local href="index.html")
+    document.getElementById('homePortalBtn').addEventListener('click', () => {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        location.href = 'index.html';
+      } else {
+        showNotice('للعودة إلى بوابة المواد، ارفع هذا الملف مع index.html في نفس المجلد على Netlify.');
+      }
+    });
+
+    // Copy link (Canvas-safe: no prompt())
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('تم نسخ رابط الدليل بنجاح');
+        }).catch(() => {
+          showNotice('الرابط الحالي: ' + url);
+        });
+      } else {
+        showNotice('الرابط الحالي: ' + url);
+      }
+    });
+
+    // WhatsApp Share
+    const waText = encodeURIComponent('دليل الدرجة الكاملة — رياضيات 2-1 (بإشراف أ. مشعل الحربي وإعداد يحيى حجار) مع تصحيح أخطاء الأوراق وحاسبات تفاعلية: ' + (location.protocol.startsWith('http') ? location.href : ''));
+    document.getElementById('waShareBtn').href = 'https://wa.me/?text=' + waText;
+
+    // Tabs + Hash Routing
+    const VALID_TABS = ['plan', 'exams', 'book', 'essay', 'lab', 'summary'];
+    function switchTab(tab) {
+      if (!VALID_TABS.includes(tab)) tab = 'plan';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      VALID_TABS.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.toggle('hidden', t !== tab);
+      });
+      if (history.replaceState) {
+        try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+      }
+      if (tab === 'plan') {
+        renderCharts();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function jumpToFixes() {
+      state.examFilter = 'fixes';
+      document.querySelectorAll('#examFilters .pill-filter').forEach(b => {
+        b.classList.toggle('active', b.dataset.examFilter === 'fixes');
+      });
+      renderExams();
+      switchTab('exams');
+    }
+
+    // Hero stats
+    function updateHeroStats() {
+      document.getElementById('statExamsCount').textContent = OFFICIAL_EXAMS.length;
+      document.getElementById('statBookCount').textContent = BOOK_QUESTIONS.length;
+      document.getElementById('statEssayCount').textContent = ESSAY_ITEMS.length;
+      document.getElementById('statFixesCount').textContent = OFFICIAL_EXAMS.filter(q => q.fixNote).length;
+    }
+
+    // Mastery calculation
+    function getMasteryCounts() {
+      const total = OFFICIAL_EXAMS.length + BOOK_QUESTIONS.length;
+      let done = 0;
+      OFFICIAL_EXAMS.forEach(q => { if (state.mastered[q.id]) done++; });
+      BOOK_QUESTIONS.forEach(q => { if (state.mastered[q.id]) done++; });
+      return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function updateMasteryUI() {
+      const { pct } = getMasteryCounts();
+      document.getElementById('masteryLabel').textContent = 'الإتقان: ' + pct + '%';
+      document.getElementById('masteryBar').style.width = pct + '%';
+      if (window._donutChart) {
+        const { total, done } = getMasteryCounts();
+        window._donutChart.data.datasets[0].data = [done, Math.max(0, total - done)];
+        window._donutChart.update();
+      }
+    }
+
+    // Question Renderer (shared by Official Exams & Textbook)
+    function renderQuestionCard(item, idx, isSelfTest, sourceLabel) {
+      const userAns = state.answers[item.id];
+      const hasAnswered = typeof userAns === 'number';
+      const isMastered = !!state.mastered[item.id];
+      const showExp = !isSelfTest || hasAnswered;
+
+      const optionsHtml = item.options.map((opt, oi) => {
+        let cls = 'opt-btn';
+        if (hasAnswered) {
+          if (oi === userAns && oi === item.answer) cls += ' correct';
+          else if (oi === userAns && oi !== item.answer) cls += ' wrong';
+          else if (oi === item.answer) cls += ' reveal-correct';
+        } else if (!isSelfTest && oi === item.answer) {
+          cls += ' reveal-correct';
+        }
+        const letter = ['أ', 'ب', 'ج', 'د'][oi] || (oi + 1);
+        return `
+          <button type="button" class="${cls} w-full px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium"
+            onclick="selectOption('${item.id}', ${oi}, ${isSelfTest ? 'true' : 'false'}, '${sourceLabel}')">
+            <span class="w-6 h-6 rounded-lg bg-[#f3e8dd] text-[#591635] flex items-center justify-center text-xs font-extrabold shrink-0">${letter}</span>
+            <span class="flex-1 text-right">${formatMath(opt)}</span>
+          </button>`;
+      }).join('');
+
+      const fixHtml = item.fixNote
+        ? `<div class="mt-2.5 px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold flex items-start gap-2">
+             <span>تنبيه تصحيح:</span>
+             <span>${formatMath(item.fixNote)}</span>
+           </div>`
+        : '';
+
+      const expHtml = showExp
+        ? `<div class="mt-3 p-3.5 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] text-xs sm:text-sm text-[#3d2d35] leading-relaxed whitespace-pre-line">
+             <strong class="text-[#881337]">خطوات الحل:</strong> ${formatMath(item.exp)}
+           </div>`
+        : `<div class="mt-2 text-xs text-[#881337]/70 font-bold">اختر إجابة لإظهار الحل التفصيلي.</div>`;
+
+      return `
+        <article class="card q-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#3b0d24] text-amber-200 text-[11px] font-extrabold">#${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-[#881337] text-[11px] font-bold border border-rose-100">${escapeHtml(item.examLabel || item.source || '')}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 text-[11px] font-bold">الفصل ${item.chapter}</span>
+              ${item.fixNote ? '<span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-extrabold">تصحيح خطأ!</span>' : ''}
+            </div>
+            <button type="button" onclick="toggleMastered('${item.id}', '${sourceLabel}')"
+              class="px-3 py-1 rounded-full text-xs font-bold border transition ${isMastered ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-stone-600 border-stone-200 hover:border-emerald-500'}">
+              ${isMastered ? '✓ مُتقَن' : 'تحديد كمُتقن'}
+            </button>
+          </div>
+          <h3 class="text-sm sm:text-base font-extrabold text-[#22161c] mb-3 leading-relaxed">${formatMath(item.q)}</h3>
+          ${QUESTION_SVGS[item.id] || ""}
+          <div class="grid sm:grid-cols-2 gap-2">${optionsHtml}</div>
+          ${fixHtml}
+          ${expHtml}
+        </article>`;
+    }
+
+    function selectOption(id, oi, isSelfTest, sourceLabel) {
+      state.answers[id] = oi;
+      const item = OFFICIAL_EXAMS.find(q => q.id === id) || BOOK_QUESTIONS.find(q => q.id === id);
+      if (item && oi === item.answer) {
+        state.mastered[id] = true;
+      }
+      saveState();
+      if (sourceLabel === 'exam') renderExams();
+      else renderBook();
+    }
+
+    function toggleMastered(id, sourceLabel) {
+      state.mastered[id] = !state.mastered[id];
+      saveState();
+      if (sourceLabel === 'exam') renderExams();
+      else renderBook();
+    }
+
+    function renderExams() {
+      const search = (document.getElementById('examSearch').value || '').trim().toLowerCase();
+      const filtered = OFFICIAL_EXAMS.filter(q => {
+        if (state.examFilter === 'fixes' && !q.fixNote) return false;
+        if (state.examFilter !== 'all' && state.examFilter !== 'fixes' && q.exam !== state.examFilter) return false;
+        if (search && !(q.q + ' ' + q.options.join(' ') + ' ' + q.exp).toLowerCase().includes(search)) return false;
+        return true;
+      });
+      document.getElementById('examResultCount').textContent = `عرض ${filtered.length} سؤال من أصل ${OFFICIAL_EXAMS.length}`;
+      const list = document.getElementById('examsList');
+      list.innerHTML = filtered.length
+        ? filtered.map((q, i) => renderQuestionCard(q, i, state.examSelfTest, 'exam')).join('')
+        : '<div class="card p-8 text-center text-sm text-[#64515a]">لا توجد أسئلة مطابقة لبحثك حالياً.</div>';
+    }
+
+    function renderBook() {
+      const search = (document.getElementById('bookSearch').value || '').trim().toLowerCase();
+      const filtered = BOOK_QUESTIONS.filter(q => {
+        if (state.bookFilter !== 'all' && String(q.chapter) !== state.bookFilter) return false;
+        if (search && !(q.q + ' ' + q.options.join(' ') + ' ' + q.exp).toLowerCase().includes(search)) return false;
+        return true;
+      });
+      const list = document.getElementById('bookList');
+      list.innerHTML = filtered.length
+        ? filtered.map((q, i) => renderQuestionCard(q, i, state.bookSelfTest, 'book')).join('')
+        : '<div class="card p-8 text-center text-sm text-[#64515a]">لا توجد أسئلة مطابقة لبحثك حالياً.</div>';
+    }
+
+    function toggleSingleEssay(id) {
+      state.revealedEssays[id] = !state.revealedEssays[id];
+      renderEssays();
+    }
+
+    function renderEssays() {
+      const list = document.getElementById('essayList');
+      list.innerHTML = ESSAY_ITEMS.map((es, i) => {
+        const isShown = !state.essayHideSolutions || !!state.revealedEssays[es.id];
+        return `
+        <article class="card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#3b0d24] text-amber-200 text-xs font-extrabold">#${i + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-[#881337] text-xs font-bold border border-rose-100">${escapeHtml(es.badge)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-[#64515a]">الفصل ${es.chapter}</span>
+              <button type="button" onclick="toggleSingleEssay('${es.id}')"
+                class="px-3 py-1 rounded-full text-xs font-bold border transition ${isShown ? 'bg-stone-100 text-stone-700 border-stone-300' : 'bg-[#881337] text-white border-[#881337]'}">
+                ${isShown ? 'إخفاء الحل' : 'اكشف الحل'}
+              </button>
+            </div>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-[#3b0d24] mb-1.5">${escapeHtml(es.title)}</h3>
+          <div class="p-3 rounded-xl bg-[#fcf7f0] border border-[#e9ddd0] text-sm font-bold text-[#22161c] mb-3">${formatMath(es.problem)}</div>
+          ${es.alert ? `<div class="mb-3 px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold">${escapeHtml(es.alert)}</div>` : ''}
+          ${!isShown
+            ? `<div class="text-xs text-[#881337] font-bold">جرّب حلّ السؤال بورقة خارجية أولاً، ثم اضغط «اكشف الحل» لمراجعة خطواتك.</div>`
+            : `<ol class="space-y-1.5 list-decimal list-inside text-xs sm:text-sm text-[#3d2d35] leading-relaxed mb-3">
+                 ${es.steps.map(s => `<li>${formatMath(s)}</li>`).join('')}
+               </ol>
+               ${ESSAY_SVGS[es.id] || ""}
+               <div class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-extrabold">
+                 النتيجة النهائية: ${formatMath(es.final)}
+               </div>`}
+        </article>`;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const box = document.getElementById('summaryContainer');
+      box.innerHTML = SUMMARY_CHAPTERS.map(ch => `
+        <div class="card p-5 sm:p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-3 h-7 rounded-full" style="background:${ch.color};"></span>
+            <h3 class="text-lg font-black text-[#3b0d24]">${escapeHtml(ch.title)}</h3>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${ch.cards.map(([t, d]) => `
+              <div class="p-4 rounded-2xl bg-[#fcf7f0] border border-[#e9ddd0]">
+                <div class="font-extrabold text-sm text-[#881337] mb-1.5">${formatMath(t)}</div>
+                <p class="text-xs text-[#3d2d35] leading-relaxed">${formatMath(d)}</p>
+              </div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChecklist() {
+      const c = document.getElementById('checklistContainer');
+      c.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = !!state.checklist[item.id];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-[#fffdfb] border-[#e9ddd0] hover:border-[#881337]/40'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="w-4 h-4 accent-[#881337]" />
+            <span class="text-sm font-bold ${checked ? 'line-through text-emerald-800' : 'text-[#22161c]'}">${escapeHtml(item.text)}</span>
+          </label>`;
+      }).join('');
+    }
+
+    function toggleCheck(id) {
+      state.checklist[id] = !state.checklist[id];
+      saveState();
+      renderChecklist();
+    }
+
+    // Two-step inline reset confirmation (Canvas-safe: no confirm())
+    const resetBtn = document.getElementById('resetProgressBtn');
+    const confirmWrap = document.getElementById('resetConfirmWrap');
+    resetBtn.addEventListener('click', () => {
+      resetBtn.classList.add('hidden');
+      confirmWrap.classList.remove('hidden');
+      confirmWrap.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      confirmWrap.classList.add('hidden');
+      confirmWrap.classList.remove('flex');
+      resetBtn.classList.remove('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.mastered = {};
+      state.answers = {};
+      state.checklist = {};
+      saveState();
+      renderChecklist();
+      renderExams();
+      renderBook();
+      confirmWrap.classList.add('hidden');
+      confirmWrap.classList.remove('flex');
+      resetBtn.classList.remove('hidden');
+      showToast('تمت إعادة ضبط التقدم');
+    });
+
+    // Exam & Book Filters & Toggles
+    document.getElementById('examSearch').addEventListener('input', renderExams);
+    document.querySelectorAll('#examFilters .pill-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#examFilters .pill-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.examFilter = btn.dataset.examFilter;
+        renderExams();
+      });
+    });
+    function syncModeButtons() {
+      const solidCls = 'px-3.5 py-2 rounded-xl bg-[#881337] text-white text-xs font-bold transition';
+      const outlineCls = 'px-3.5 py-2 rounded-xl border border-[#881337] text-[#881337] hover:bg-[#fdf2f6] text-xs font-bold transition';
+      document.getElementById('examSelfTestBtn').className = state.examSelfTest ? solidCls : outlineCls;
+      document.getElementById('examShowAllBtn').className = !state.examSelfTest ? solidCls : outlineCls;
+      document.getElementById('bookSelfTestBtn').className = state.bookSelfTest ? solidCls : outlineCls;
+      document.getElementById('bookShowAllBtn').className = !state.bookSelfTest ? solidCls : outlineCls;
+      document.getElementById('toggleEssayAllBtn').textContent = state.essayHideSolutions ? 'إظهار جميع الحلول' : 'إخفاء الحلول للتدرّب';
+    }
+
+    document.getElementById('examSelfTestBtn').addEventListener('click', () => {
+      state.examSelfTest = true;
+      saveState();
+      syncModeButtons();
+      renderExams();
+      showToast('تم تفعيل وضع الاختبار — حلّ الأسئلة بنفسك');
+    });
+    document.getElementById('examShowAllBtn').addEventListener('click', () => {
+      state.examSelfTest = false;
+      saveState();
+      syncModeButtons();
+      renderExams();
+    });
+
+    document.getElementById('bookSearch').addEventListener('input', renderBook);
+    document.querySelectorAll('#bookFilters .pill-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#bookFilters .pill-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.bookFilter = btn.dataset.bookFilter;
+        renderBook();
+      });
+    });
+    document.getElementById('bookSelfTestBtn').addEventListener('click', () => {
+      state.bookSelfTest = true;
+      saveState();
+      syncModeButtons();
+      renderBook();
+      showToast('تم تفعيل وضع الاختبار لأسئلة الكتاب');
+    });
+    document.getElementById('bookShowAllBtn').addEventListener('click', () => {
+      state.bookSelfTest = false;
+      saveState();
+      syncModeButtons();
+      renderBook();
+    });
+
+    document.getElementById('toggleEssayAllBtn').addEventListener('click', () => {
+      state.essayHideSolutions = !state.essayHideSolutions;
+      if (state.essayHideSolutions) state.revealedEssays = {};
+      saveState();
+      syncModeButtons();
+      renderEssays();
+    });
+
+    // Interactive Calculators
+    function fmtNum(v) {
+      if (!isFinite(v)) return '∞';
+      return Math.abs(v) < 1e-10 ? '0' : Number(v.toFixed(4)).toString();
+    }
+
+    function calcMatrix() {
+      const a = parseFloat(document.getElementById('m_a').value) || 0;
+      const b = parseFloat(document.getElementById('m_b').value) || 0;
+      const c = parseFloat(document.getElementById('m_c').value) || 0;
+      const d = parseFloat(document.getElementById('m_d').value) || 0;
+      const det = a * d - b * c;
+      let html = `<div><strong>المحددة:</strong> <span class="math-iso">det = (${fmtNum(a)})(${fmtNum(d)}) - (${fmtNum(b)})(${fmtNum(c)}) = ${fmtNum(det)}</span></div>`;
+      if (Math.abs(det) < 1e-10) {
+        html += `<div class="mt-2 text-red-700 font-bold">المصفوفة منفردة (det = 0) ← ليس لها نظير ضربي.</div>`;
+      } else {
+        const i11 = d / det, i12 = -b / det, i21 = -c / det, i22 = a / det;
+        html += `<div class="mt-2 text-emerald-800 font-bold">النظير الضربي A⁻¹:</div>
+                 <div class="mt-1 math-iso text-base">[ [ ${fmtNum(i11)} , ${fmtNum(i12)} ] , [ ${fmtNum(i21)} , ${fmtNum(i22)} ] ]</div>`;
+      }
+      document.getElementById('matrixResult').innerHTML = html;
+    }
+
+    function calcCramer() {
+      const a1 = parseFloat(document.getElementById('c_a1').value) || 0;
+      const b1 = parseFloat(document.getElementById('c_b1').value) || 0;
+      const e1 = parseFloat(document.getElementById('c_e1').value) || 0;
+      const a2 = parseFloat(document.getElementById('c_a2').value) || 0;
+      const b2 = parseFloat(document.getElementById('c_b2').value) || 0;
+      const e2 = parseFloat(document.getElementById('c_e2').value) || 0;
+      const D = a1 * b2 - b1 * a2;
+      const Dx = e1 * b2 - b1 * e2;
+      const Dy = a1 * e2 - e1 * a2;
+      if (Math.abs(D) < 1e-10) {
+        document.getElementById('cramerResult').innerHTML = `<div class="text-red-700 font-bold">المحددة |C| = 0 ← لا يمكن الحل بقاعدة كرامر (إما لا يوجد حل أو عدد لا نهائي من الحلول).</div>`;
+        return;
+      }
+      document.getElementById('cramerResult').innerHTML =
+        `<div class="space-y-1">
+          <div>|C| = <span class="math-iso">${fmtNum(D)}</span> · |Dx| = <span class="math-iso">${fmtNum(Dx)}</span> · |Dy| = <span class="math-iso">${fmtNum(Dy)}</span></div>
+          <div class="text-emerald-800 font-extrabold">الحل: <span class="math-iso">x = ${fmtNum(Dx / D)} , y = ${fmtNum(Dy / D)}</span></div>
+        </div>`;
+    }
+
+    function calcQuadratic() {
+      const a = parseFloat(document.getElementById('q_a').value);
+      const b = parseFloat(document.getElementById('q_b').value) || 0;
+      const c = parseFloat(document.getElementById('q_c').value) || 0;
+      if (!a) {
+        document.getElementById('quadResult').innerHTML = `<div class="text-red-700 font-bold">أدخل قيمة غير صفرية للمعامل a.</div>`;
+        return;
+      }
+      const D = b * b - 4 * a * c;
+      let html = `<div><strong>المميز Δ = b² - 4ac =</strong> <span class="math-iso">${fmtNum(D)}</span></div>`;
+      if (D > 0) {
+        const x1 = (-b + Math.sqrt(D)) / (2 * a);
+        const x2 = (-b - Math.sqrt(D)) / (2 * a);
+        html += `<div class="mt-1 text-emerald-800 font-bold">جذران حقيقيان مختلفان: <span class="math-iso">x₁ = ${fmtNum(x1)} , x₂ = ${fmtNum(x2)}</span></div>`;
+      } else if (Math.abs(D) < 1e-10) {
+        const x = -b / (2 * a);
+        html += `<div class="mt-1 text-amber-800 font-bold">جذر حقيقي مكرر: <span class="math-iso">x = ${fmtNum(x)}</span></div>`;
+      } else {
+        const re = -b / (2 * a);
+        const im = Math.sqrt(-D) / Math.abs(2 * a);
+        html += `<div class="mt-1 text-[#881337] font-bold">جذران مركبان مترافقان: <span class="math-iso">${fmtNum(re)} ± ${fmtNum(im)}i</span></div>`;
+      }
+      document.getElementById('quadResult').innerHTML = html;
+    }
+
+    function calcPowerI() {
+      const n = parseInt(document.getElementById('i_n').value, 10) || 0;
+      const r = ((n % 4) + 4) % 4;
+      const vals = ['1', 'i', '-1', '-i'];
+      document.getElementById('powerIResult').innerHTML =
+        `باقي قسمة <span class="math-iso">${n}</span> على 4 هو <span class="math-iso">${r}</span> ← الناتج: <span class="math-iso text-[#881337]">i^${n} = ${vals[r]}</span>`;
+    }
+
+    function calcFloor() {
+      const x = parseFloat(document.getElementById('fl_x').value) || 0;
+      document.getElementById('floorResult').innerHTML =
+        `قيمة <span class="math-iso">⟦${x}⟧ = ${Math.floor(x)}</span> (أكبر عدد صحيح أقل من أو يساوي ${x})`;
+    }
+
+    // Charts
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const chCounts = [1, 2, 3, 4].map(ch =>
+        OFFICIAL_EXAMS.filter(q => q.chapter === ch).length +
+        BOOK_QUESTIONS.filter(q => q.chapter === ch).length
+      );
+      const barCtx = document.getElementById('chapterBarChart');
+      if (barCtx && !window._barChart) {
+        window._barChart = new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: ['الفصل 1', 'الفصل 2', 'الفصل 3', 'الفصل 4'],
+            datasets: [{
+              label: 'عدد الأسئلة',
+              data: chCounts,
+              backgroundColor: ['#881337', '#6d1b3d', '#591635', '#e8c97a'],
+              borderRadius: 10,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { stepSize: 5 } }
+            }
+          }
+        });
+      }
+
+      const donutCtx = document.getElementById('progressDonutChart');
+      const { total, done } = getMasteryCounts();
+      if (donutCtx && !window._donutChart) {
+        window._donutChart = new Chart(donutCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['مُتقَن', 'متبقٍ'],
+            datasets: [{
+              data: [done, Math.max(0, total - done)],
+              backgroundColor: ['#881337', '#ede3d7'],
+              borderWidth: 0,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+              legend: { position: 'bottom' }
+            }
+          }
+        });
+      }
+    }
+
+    // Initial Render
+    updateHeroStats();
+    syncModeButtons();
+    renderChecklist();
+    renderExams();
+    renderBook();
+    renderEssays();
+    renderSummary();
+    updateMasteryUI();
+    calcMatrix();
+    calcCramer();
+    calcQuadratic();
+    calcPowerI();
+    calcFloor();
+
+    const initialHash = (location.hash || '').replace('#', '');
+    if (VALID_TABS.includes(initialHash)) {
+      switchTab(initialHash);
+    } else {
+      renderCharts();
+    }
+  </script>
+</body>
+</html>
